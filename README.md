@@ -10,6 +10,32 @@ Flache Kacheln in einer Akzentfarbe auf schwarzem Grund, Listen als „Pivot“ 
 
 Schrift: **Selawik** (Microsofts freier Segoe-Ersatz, SIL Open Font License), Schnitte Light, Semilight, Regular, Semibold und Bold. Sie liegt im Ordner `fonts/selawik` bei (Release 1.01 von github.com/microsoft/Selawik, Lizenz in `LICENSE.txt`).
 
+## Screenshots
+
+**Startseite**
+
+![Startseite](screenshots/hauptmenue.jpg)
+
+**Kanalinfo**
+
+![Kanalinfo](screenshots/kanalinfo.jpg)
+
+**Programm – Jetzt**
+
+![Programm – Jetzt](screenshots/programm_jetzt.jpg)
+
+**Kanäle**
+
+![Kanäle](screenshots/kanaele.jpg)
+
+**Aufzeichnungen**
+
+![Aufzeichnungen](screenshots/aufzeichnungen.jpg)
+
+**Einstellungen**
+
+![Einstellungen](screenshots/einstellungen.jpg)
+
 ## Installation
 
 ```
