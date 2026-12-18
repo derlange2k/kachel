@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE displaymenu SYSTEM "../../../dtd/displaymenu.dtd" [
+<!ENTITY displaymenudefault SYSTEM "displaymenudefault.xml">
+<!ENTITY displaymenumain SYSTEM "displaymenumain.xml">
+<!ENTITY displaymenusetup SYSTEM "displaymenusetup.xml">
+<!ENTITY displaymenuschedules SYSTEM "displaymenuschedules.xml">
+<!ENTITY displaymenutimers SYSTEM "displaymenutimers.xml">
+<!ENTITY displaymenuchannels SYSTEM "displaymenuchannels.xml">
+<!ENTITY displaymenurecordings SYSTEM "displaymenurecordings.xml">
+<!ENTITY displaymenudetailepg SYSTEM "displaymenudetailepg.xml">
+<!ENTITY displaymenudetailrecording SYSTEM "displaymenudetailrecording.xml">
+<!ENTITY displaymenudetailtext SYSTEM "displaymenudetailtext.xml">
+]>
+
+<displaymenu x="0" y="0" width="100%" height="100%">
+    <background>
+        <area x="0" y="0" width="100%" height="100%" layer="1">
+            <fill color="{bg}" />
+        </area>
+    </background>
+    <header>
+        <area x="{areawidth}*0.045 - 0.5" y="{areaheight}*0.035 - 0.5" width="72%" height="12%" layer="6">
+            <drawtext x="0" y="0" width="{areawidth} - 0.5" font="{semibold}" fontsize="22%" color="{label2}" text="VIDEO DISK RECORDER  ·  {vdrusagestring}" />
+            <drawtext x="0" y="24%" width="{areawidth} - 0.5" font="{light}" fontsize="64%" color="{label}" text="{title}" />
+        </area>
+    </header>
+    <datetime>
+        <area x="{areawidth}*0.895 - 0.5" y="{areaheight}*0.035 - 0.5" width="6%" height="{areaheight}*0.027 - 0.5" layer="6">
+            <drawtext y="0" align="right" font="{regular}" fontsize="90%" color="{label}" text="{time}" />
+        </area>
+        <area x="60%" y="{areaheight}*0.035 - 0.5" width="29%" height="{areaheight}*0.027 - 0.5" layer="6">
+            <drawtext y="0" align="right" font="{regular}" fontsize="90%" color="{label2}" text="{dayname}, {day}.{month}." />
+        </area>
+    </datetime>
+    <message>
+        <area x="0" y="0" width="100%" height="{areaheight}*0.075 - 0.5" layer="7">
+            <fill color="{appbar}" />
+        </area>
+        <area x="0" y="0" width="100%" height="{areaheight}*0.075 - 0.5" layer="8">
+            <drawrectangle condition="{status}" x="0" y="0" width="{areawidth}*0.006 - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+            <drawrectangle condition="{info}" x="0" y="0" width="{areawidth}*0.006 - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+            <drawrectangle condition="{warning}" x="0" y="0" width="{areawidth}*0.006 - 0.5" height="{areaheight} - 0.5" color="{orange}" />
+            <drawrectangle condition="{error}" x="0" y="0" width="{areawidth}*0.006 - 0.5" height="{areaheight} - 0.5" color="{red}" />
+            <drawtext x="{areawidth}*0.03 - 0.5" valign="center" width="{areawidth}*0.94 - 0.5" font="{regular}" fontsize="42%" color="{label}" text="{text}" />
+        </area>
+    </message>
+    <colorbuttons>
+        <area x="0" y="{areaheight}*0.905 - 0.5" width="100%" height="{areaheight}*0.095 - 0.5" layer="2">
+            <fill color="{appbar}" />
+        </area>
+        <area x="31%" y="{areaheight}*0.905 - 0.5" width="8%" height="{areaheight}*0.095 - 0.5" layer="3">
+            <drawellipse condition="{red1} ++ isset{red}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{red}" quadrant="0" />
+            <drawellipse condition="{red1} ++ isset{red}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{red1} ++ isset{red}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{red}" quadrant="0" />
+            <drawellipse condition="{green1} ++ isset{green}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{green}" quadrant="0" />
+            <drawellipse condition="{green1} ++ isset{green}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{green1} ++ isset{green}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{green}" quadrant="0" />
+            <drawellipse condition="{yellow1} ++ isset{yellow}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{yellow}" quadrant="0" />
+            <drawellipse condition="{yellow1} ++ isset{yellow}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{yellow1} ++ isset{yellow}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{yellow}" quadrant="0" />
+            <drawellipse condition="{blue1} ++ isset{blue}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{blue}" quadrant="0" />
+            <drawellipse condition="{blue1} ++ isset{blue}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{blue1} ++ isset{blue}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{blue}" quadrant="0" />
+        </area>
+        <area x="31%" y="{areaheight}*0.905 - 0.5" width="8%" height="{areaheight}*0.095 - 0.5" layer="6">
+            <drawtext condition="{red1} ++ isset{red}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{red}" />
+            <drawtext condition="{green1} ++ isset{green}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{green}" />
+            <drawtext condition="{yellow1} ++ isset{yellow}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{yellow}" />
+            <drawtext condition="{blue1} ++ isset{blue}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{blue}" />
+        </area>
+        <area x="41%" y="{areaheight}*0.905 - 0.5" width="8%" height="{areaheight}*0.095 - 0.5" layer="3">
+            <drawellipse condition="{red2} ++ isset{red}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{red}" quadrant="0" />
+            <drawellipse condition="{red2} ++ isset{red}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{red2} ++ isset{red}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{red}" quadrant="0" />
+            <drawellipse condition="{green2} ++ isset{green}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{green}" quadrant="0" />
+            <drawellipse condition="{green2} ++ isset{green}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{green2} ++ isset{green}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{green}" quadrant="0" />
+            <drawellipse condition="{yellow2} ++ isset{yellow}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{yellow}" quadrant="0" />
+            <drawellipse condition="{yellow2} ++ isset{yellow}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{yellow2} ++ isset{yellow}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{yellow}" quadrant="0" />
+            <drawellipse condition="{blue2} ++ isset{blue}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{blue}" quadrant="0" />
+            <drawellipse condition="{blue2} ++ isset{blue}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{blue2} ++ isset{blue}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{blue}" quadrant="0" />
+        </area>
+        <area x="41%" y="{areaheight}*0.905 - 0.5" width="8%" height="{areaheight}*0.095 - 0.5" layer="6">
+            <drawtext condition="{red2} ++ isset{red}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{red}" />
+            <drawtext condition="{green2} ++ isset{green}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{green}" />
+            <drawtext condition="{yellow2} ++ isset{yellow}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{yellow}" />
+            <drawtext condition="{blue2} ++ isset{blue}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{blue}" />
+        </area>
+        <area x="51%" y="{areaheight}*0.905 - 0.5" width="8%" height="{areaheight}*0.095 - 0.5" layer="3">
+            <drawellipse condition="{red3} ++ isset{red}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{red}" quadrant="0" />
+            <drawellipse condition="{red3} ++ isset{red}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{red3} ++ isset{red}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{red}" quadrant="0" />
+            <drawellipse condition="{green3} ++ isset{green}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{green}" quadrant="0" />
+            <drawellipse condition="{green3} ++ isset{green}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{green3} ++ isset{green}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{green}" quadrant="0" />
+            <drawellipse condition="{yellow3} ++ isset{yellow}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{yellow}" quadrant="0" />
+            <drawellipse condition="{yellow3} ++ isset{yellow}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{yellow3} ++ isset{yellow}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{yellow}" quadrant="0" />
+            <drawellipse condition="{blue3} ++ isset{blue}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{blue}" quadrant="0" />
+            <drawellipse condition="{blue3} ++ isset{blue}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{blue3} ++ isset{blue}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{blue}" quadrant="0" />
+        </area>
+        <area x="51%" y="{areaheight}*0.905 - 0.5" width="8%" height="{areaheight}*0.095 - 0.5" layer="6">
+            <drawtext condition="{red3} ++ isset{red}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{red}" />
+            <drawtext condition="{green3} ++ isset{green}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{green}" />
+            <drawtext condition="{yellow3} ++ isset{yellow}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{yellow}" />
+            <drawtext condition="{blue3} ++ isset{blue}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{blue}" />
+        </area>
+        <area x="61%" y="{areaheight}*0.905 - 0.5" width="8%" height="{areaheight}*0.095 - 0.5" layer="3">
+            <drawellipse condition="{red4} ++ isset{red}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{red}" quadrant="0" />
+            <drawellipse condition="{red4} ++ isset{red}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{red4} ++ isset{red}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{red}" quadrant="0" />
+            <drawellipse condition="{green4} ++ isset{green}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{green}" quadrant="0" />
+            <drawellipse condition="{green4} ++ isset{green}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{green4} ++ isset{green}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{green}" quadrant="0" />
+            <drawellipse condition="{yellow4} ++ isset{yellow}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{yellow}" quadrant="0" />
+            <drawellipse condition="{yellow4} ++ isset{yellow}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{yellow4} ++ isset{yellow}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{yellow}" quadrant="0" />
+            <drawellipse condition="{blue4} ++ isset{blue}" x="{areawidth}/2 - {areaheight}*0.42/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" color="{blue}" quadrant="0" />
+            <drawellipse condition="{blue4} ++ isset{blue}" x="{areawidth}/2 - {areaheight}*0.42/2 + 3 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.42/2 + 3 - 0.5" width="{areaheight}*0.42 - 3*2 - 0.5" height="{areaheight}*0.42 - 3*2 - 0.5" color="{appbar}" quadrant="0" />
+            <drawellipse condition="{blue4} ++ isset{blue}" x="{areawidth}/2 - {areaheight}*0.12/2 - 0.5" y="{areaheight}*0.34 - {areaheight}*0.12/2 - 0.5" width="{areaheight}*0.12 - 0.5" height="{areaheight}*0.12 - 0.5" color="{blue}" quadrant="0" />
+        </area>
+        <area x="61%" y="{areaheight}*0.905 - 0.5" width="8%" height="{areaheight}*0.095 - 0.5" layer="6">
+            <drawtext condition="{red4} ++ isset{red}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{red}" />
+            <drawtext condition="{green4} ++ isset{green}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{green}" />
+            <drawtext condition="{yellow4} ++ isset{yellow}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{yellow}" />
+            <drawtext condition="{blue4} ++ isset{blue}" y="{areaheight}*0.62 - 0.5" align="center" width="{areawidth} - 8 - 0.5" font="{regular}" fontsize="24%" color="{label2}" text="{blue}" />
+        </area>
+        <area x="91%" y="{areaheight}*0.905 - 0.5" width="{areawidth}*0.045 - 0.5" height="{areaheight}*0.095 - 0.5" layer="6">
+            <drawimage imagetype="icon" path="ico_more" y="{areaheight}*0.18 - 0.5" align="center" width="{areaheight}*0.32 - 0.5" height="{areaheight}*0.32 - 0.5" />
+        </area>
+    </colorbuttons>
+    &displaymenudefault;
+    &displaymenumain;
+    &displaymenusetup;
+    &displaymenuschedules;
+    &displaymenutimers;
+    &displaymenuchannels;
+    &displaymenurecordings;
+    &displaymenudetailepg;
+    &displaymenudetailrecording;
+    &displaymenudetailtext;
+</displaymenu>

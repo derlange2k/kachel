@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24">
+<path d="M2.5 4.5h19v13h-19zM6.5 13.5h6M8 20.5h8" fill="none" stroke="#{sdcol(ontile)}" stroke-opacity="{sdopac(ontile)}" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

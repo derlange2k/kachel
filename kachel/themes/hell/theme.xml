@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE globals SYSTEM "../../../../dtd/globals.dtd">
+
+<globals>
+    <colors>
+        <color name="bg">F2FFFFFF</color>
+        <color name="panel">F2F2F2F2</color>
+        <color name="appbar">FFE6E6E6</color>
+        <color name="accent">FF0078D7</color>
+        <color name="accent2">FF005A9E</color>
+        <color name="accenttext">FF005A9E</color>
+        <color name="logotile">FF0078D7</color>
+        <color name="sel">17000000</color>
+        <color name="focus">FF000000</color>
+        <color name="label">FF000000</color>
+        <color name="label2">FF5A5A5A</color>
+        <color name="label3">FF8C8C8C</color>
+        <color name="ontile">FFFFFFFF</color>
+        <color name="ontile2">D9FFFFFF</color>
+        <color name="track">2E000000</color>
+        <color name="tiletrack">59FFFFFF</color>
+        <color name="separator">24000000</color>
+        <color name="icon">FF1F1F1F</color>
+        <color name="red">FFE81123</color>
+        <color name="green">FF10893E</color>
+        <color name="yellow">FFFFB900</color>
+        <color name="blue">FF0078D7</color>
+        <color name="orange">FFF7630C</color>
+        <color name="white">FFFFFFFF</color>
+    </colors>
+    <variables>
+    </variables>
+    <translations>
+    </translations>
+    <fonts>
+    </fonts>
+</globals>

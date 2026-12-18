@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE displayvolume SYSTEM "../../../dtd/displayvolume.dtd">
+
+<displayvolume x="0" y="0" width="100%" height="100%">
+    <background>
+        <area x="3%" y="4%" width="30%" height="9%" layer="1">
+            <fill color="{panel}" />
+        </area>
+    </background>
+    <volume>
+        <area x="3%" y="4%" width="30%" height="9%" layer="3">
+            <drawimage condition="not{mute}" imagetype="icon" path="ico_volume" x="{areaheight}*0.3 - 0.5" valign="center" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" />
+            <drawimage condition="{mute}" imagetype="icon" path="ico_mute" x="{areaheight}*0.3 - 0.5" valign="center" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.42 - 0.5" />
+            <drawtext align="right" valign="center" font="{light}" fontsize="46%" color="{label}" text="{volpercent}" />
+        </area>
+        <area x="{areawidth}*0.086 - 0.5" y="{areaheight}*0.0825 - 0.5" width="{areawidth}*0.184 - 0.5" height="{areaheight}*0.005 - 0.5" layer="4">
+            <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{track}" />
+            <drawrectangle condition="not{mute} ++ gt({volume},0)" x="0" y="0" width="{volume}/{maxvolume}*{areawidth}" height="{areaheight} - 0.5" color="{accent}" />
+        </area>
+    </volume>
+</displayvolume>

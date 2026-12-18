@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24">
+<path d="M12 10.5v7" fill="none" stroke="#{sdcol(ontile)}" stroke-opacity="{sdopac(ontile)}" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+<path d="M11 6.5h2v2h-2z" stroke="none" fill="#{sdcol(ontile)}" fill-opacity="{sdopac(ontile)}"/>
+<path d="M11 6.5h2v2h-2z" fill="none" stroke="#{sdcol(ontile)}" stroke-opacity="{sdopac(ontile)}" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="12" cy="12" r="9" fill="none" stroke="#{sdcol(ontile)}" stroke-opacity="{sdopac(ontile)}" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

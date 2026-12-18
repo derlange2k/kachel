@@ -1,0 +1,63 @@
+<menudefault x="0" y="0" width="100%" height="100%">
+    <menuitems x="0" y="17%" orientation="vertical" width="100%" height="71%" align="top" menuitemwidth="{areawidth}*0.905 - 0.5" determinatefont="col1" numlistelements="13">
+        <listelement>
+            <area condition="{current} ++ not{separator}" x="{areawidth}*0.045 - 0.5" y="2" width="{areawidth}*0.905 - 0.5" height="{areaheight} - 4 - 0.5" layer="2">
+                <fill color="{sel}" />
+                <drawrectangle x="0" y="0" width="{areaheight}*0.07 - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+            </area>
+            <area x="{areawidth}*0.045 - 0.5" width="{areawidth}*0.905 - 0.5" layer="6">
+                <drawtext condition="{separator}" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.34 - 0.5" width="{areawidth} - {areaheight}*0.4 - 0.5" font="{semibold}" fontsize="40%" color="{accenttext}" text="{column1}" />
+                <drawtext condition="not{current} ++ not{separator} ++ {setup} ++ not{column1pb} ++ not{column2set}" x="{areaheight}*0.4 - 0.5" valign="center" width="{areawidth} - {areaheight}*0.4*2 - 0.5" font="{regular}" fontsize="58%" color="{label}" text="{column1}" />
+                <drawtext condition="{current} ++ not{separator} ++ {setup} ++ not{column1pb} ++ not{column2set}" x="{areaheight}*0.4 - 0.5" valign="center" width="{areawidth} - {areaheight}*0.4*2 - 0.5" font="{regular}" fontsize="58%" color="{accenttext}" text="{column1}" />
+                <drawtext condition="not{current} ++ not{separator} ++ not{column1pb} ++ not{setup} ++ {column2set}" name="col1" x="{areaheight}*0.4 - 0.5" valign="center" width="{column1width}" font="{regular}" fontsize="58%" color="{label}" text="{column1}" />
+                <drawtext condition="{current} ++ not{separator} ++ not{column1pb} ++ not{setup} ++ {column2set}" name="col1f" x="{areaheight}*0.4 - 0.5" valign="center" width="{column1width}" font="{regular}" fontsize="58%" color="{accenttext}" text="{column1}" />
+                <drawtext condition="not{current} ++ not{separator} ++ not{column1pb} ++ not{setup} ++ not{column2set}" x="{areaheight}*0.4 - 0.5" valign="center" width="{areawidth} - {areaheight}*0.4*2 - 0.5" font="{regular}" fontsize="58%" color="{label}" text="{column1}" />
+                <drawtext condition="{current} ++ not{separator} ++ not{column1pb} ++ not{setup} ++ not{column2set}" x="{areaheight}*0.4 - 0.5" valign="center" width="{areawidth} - {areaheight}*0.4*2 - 0.5" font="{regular}" fontsize="58%" color="{accenttext}" text="{column1}" />
+                <drawtext condition="not{current} ++ not{separator} ++ not{column2pb} ++ not{setup} ++ {column2set} ++ {column3set}" x="0 + {column2x} + {areaheight}*0.4" valign="center" width="{column2width}" font="{regular}" fontsize="58%" color="{label}" text="{column2}" />
+                <drawtext condition="{current} ++ not{separator} ++ not{column2pb} ++ not{setup} ++ {column2set} ++ {column3set}" x="0 + {column2x} + {areaheight}*0.4" valign="center" width="{column2width}" font="{regular}" fontsize="58%" color="{accenttext}" text="{column2}" />
+                <drawtext condition="not{current} ++ not{separator} ++ not{column2pb} ++ not{setup} ++ {column2set} ++ not{column3set}" x="0 + {column2x} + {areaheight}*0.4" valign="center" width="0 + {areawidth} - {column2x} - {areaheight}*0.4*2" font="{regular}" fontsize="58%" color="{label}" text="{column2}" />
+                <drawtext condition="{current} ++ not{separator} ++ not{column2pb} ++ not{setup} ++ {column2set} ++ not{column3set}" x="0 + {column2x} + {areaheight}*0.4" valign="center" width="0 + {areawidth} - {column2x} - {areaheight}*0.4*2" font="{regular}" fontsize="58%" color="{accenttext}" text="{column2}" />
+                <drawtext condition="not{current} ++ not{separator} ++ not{column3pb} ++ not{setup} ++ {column3set} ++ {column4set}" x="0 + {column3x} + {areaheight}*0.4" valign="center" width="{column3width}" font="{regular}" fontsize="58%" color="{label}" text="{column3}" />
+                <drawtext condition="{current} ++ not{separator} ++ not{column3pb} ++ not{setup} ++ {column3set} ++ {column4set}" x="0 + {column3x} + {areaheight}*0.4" valign="center" width="{column3width}" font="{regular}" fontsize="58%" color="{accenttext}" text="{column3}" />
+                <drawtext condition="not{current} ++ not{separator} ++ not{column3pb} ++ not{setup} ++ {column3set} ++ not{column4set}" x="0 + {column3x} + {areaheight}*0.4" valign="center" width="0 + {areawidth} - {column3x} - {areaheight}*0.4*2" font="{regular}" fontsize="58%" color="{label}" text="{column3}" />
+                <drawtext condition="{current} ++ not{separator} ++ not{column3pb} ++ not{setup} ++ {column3set} ++ not{column4set}" x="0 + {column3x} + {areaheight}*0.4" valign="center" width="0 + {areawidth} - {column3x} - {areaheight}*0.4*2" font="{regular}" fontsize="58%" color="{accenttext}" text="{column3}" />
+                <drawtext condition="not{current} ++ not{separator} ++ not{column4pb} ++ not{setup} ++ {column4set} ++ {column5set}" x="0 + {column4x} + {areaheight}*0.4" valign="center" width="{column4width}" font="{regular}" fontsize="58%" color="{label}" text="{column4}" />
+                <drawtext condition="{current} ++ not{separator} ++ not{column4pb} ++ not{setup} ++ {column4set} ++ {column5set}" x="0 + {column4x} + {areaheight}*0.4" valign="center" width="{column4width}" font="{regular}" fontsize="58%" color="{accenttext}" text="{column4}" />
+                <drawtext condition="not{current} ++ not{separator} ++ not{column4pb} ++ not{setup} ++ {column4set} ++ not{column5set}" x="0 + {column4x} + {areaheight}*0.4" valign="center" width="0 + {areawidth} - {column4x} - {areaheight}*0.4*2" font="{regular}" fontsize="58%" color="{label}" text="{column4}" />
+                <drawtext condition="{current} ++ not{separator} ++ not{column4pb} ++ not{setup} ++ {column4set} ++ not{column5set}" x="0 + {column4x} + {areaheight}*0.4" valign="center" width="0 + {areawidth} - {column4x} - {areaheight}*0.4*2" font="{regular}" fontsize="58%" color="{accenttext}" text="{column4}" />
+                <drawtext condition="not{current} ++ not{separator} ++ not{column5pb} ++ not{setup} ++ {column5set} ++ {column6set}" x="0 + {column5x} + {areaheight}*0.4" valign="center" width="{column5width}" font="{regular}" fontsize="58%" color="{label}" text="{column5}" />
+                <drawtext condition="{current} ++ not{separator} ++ not{column5pb} ++ not{setup} ++ {column5set} ++ {column6set}" x="0 + {column5x} + {areaheight}*0.4" valign="center" width="{column5width}" font="{regular}" fontsize="58%" color="{accenttext}" text="{column5}" />
+                <drawtext condition="not{current} ++ not{separator} ++ not{column5pb} ++ not{setup} ++ {column5set} ++ not{column6set}" x="0 + {column5x} + {areaheight}*0.4" valign="center" width="0 + {areawidth} - {column5x} - {areaheight}*0.4*2" font="{regular}" fontsize="58%" color="{label}" text="{column5}" />
+                <drawtext condition="{current} ++ not{separator} ++ not{column5pb} ++ not{setup} ++ {column5set} ++ not{column6set}" x="0 + {column5x} + {areaheight}*0.4" valign="center" width="0 + {areawidth} - {column5x} - {areaheight}*0.4*2" font="{regular}" fontsize="58%" color="{accenttext}" text="{column5}" />
+                <drawtext condition="not{current} ++ not{separator} ++ not{column6pb} ++ not{setup} ++ {column6set}" x="0 + {column6x} + {areaheight}*0.4" valign="center" width="0 + {areawidth} - {column6x} - {areaheight}*0.4*2" font="{regular}" fontsize="58%" color="{label}" text="{column6}" />
+                <drawtext condition="{current} ++ not{separator} ++ not{column6pb} ++ not{setup} ++ {column6set}" x="0 + {column6x} + {areaheight}*0.4" valign="center" width="0 + {areawidth} - {column6x} - {areaheight}*0.4*2" font="{regular}" fontsize="58%" color="{accenttext}" text="{column6}" />
+                <drawrectangle condition="not{separator} ++ {column1pb}" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.45 - 0.5" width="{column1width}*0.8" height="{areaheight}*0.1 - 0.5" color="{track}" />
+                <drawrectangle condition="not{separator} ++ {column1pb}" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.45 - 0.5" width="{column1pbsize}/{column1pbtotalsize}*{column1width}*0.8" height="{areaheight}*0.1 - 0.5" color="{accent}" />
+                <drawrectangle condition="not{separator} ++ {column2pb}" x="0 + {column2x} + {areaheight}*0.4" y="{areaheight}*0.45 - 0.5" width="{column2width}*0.8" height="{areaheight}*0.1 - 0.5" color="{track}" />
+                <drawrectangle condition="not{separator} ++ {column2pb}" x="0 + {column2x} + {areaheight}*0.4" y="{areaheight}*0.45 - 0.5" width="{column2pbsize}/{column2pbtotalsize}*{column2width}*0.8" height="{areaheight}*0.1 - 0.5" color="{accent}" />
+                <drawrectangle condition="not{separator} ++ {column3pb}" x="0 + {column3x} + {areaheight}*0.4" y="{areaheight}*0.45 - 0.5" width="{column3width}*0.8" height="{areaheight}*0.1 - 0.5" color="{track}" />
+                <drawrectangle condition="not{separator} ++ {column3pb}" x="0 + {column3x} + {areaheight}*0.4" y="{areaheight}*0.45 - 0.5" width="{column3pbsize}/{column3pbtotalsize}*{column3width}*0.8" height="{areaheight}*0.1 - 0.5" color="{accent}" />
+                <drawrectangle condition="not{separator} ++ {column4pb}" x="0 + {column4x} + {areaheight}*0.4" y="{areaheight}*0.45 - 0.5" width="{column4width}*0.8" height="{areaheight}*0.1 - 0.5" color="{track}" />
+                <drawrectangle condition="not{separator} ++ {column4pb}" x="0 + {column4x} + {areaheight}*0.4" y="{areaheight}*0.45 - 0.5" width="{column4pbsize}/{column4pbtotalsize}*{column4width}*0.8" height="{areaheight}*0.1 - 0.5" color="{accent}" />
+                <drawrectangle condition="not{separator} ++ {column5pb}" x="0 + {column5x} + {areaheight}*0.4" y="{areaheight}*0.45 - 0.5" width="{column5width}*0.8" height="{areaheight}*0.1 - 0.5" color="{track}" />
+                <drawrectangle condition="not{separator} ++ {column5pb}" x="0 + {column5x} + {areaheight}*0.4" y="{areaheight}*0.45 - 0.5" width="{column5pbsize}/{column5pbtotalsize}*{column5width}*0.8" height="{areaheight}*0.1 - 0.5" color="{accent}" />
+                <drawrectangle condition="not{separator} ++ {column6pb}" x="0 + {column6x} + {areaheight}*0.4" y="{areaheight}*0.45 - 0.5" width="{column6width}*0.8" height="{areaheight}*0.1 - 0.5" color="{track}" />
+                <drawrectangle condition="not{separator} ++ {column6pb}" x="0 + {column6x} + {areaheight}*0.4" y="{areaheight}*0.45 - 0.5" width="{column6pbsize}/{column6pbtotalsize}*{column6width}*0.8" height="{areaheight}*0.1 - 0.5" color="{accent}" />
+            </area>
+            <area condition="{setup}" x="{areawidth}*0.045 - 0.5" width="{areawidth}*0.5611 - 0.5" layer="6">
+                <drawtext condition="not{current} ++ not{separator} ++ {setup} ++ not{column1pb} ++ {column2set}" x="{areaheight}*0.4 - 0.5" valign="center" width="{areawidth} - {areaheight}*0.4*2 - 0.5" font="{regular}" fontsize="58%" color="{label}" text="{column1}" />
+                <drawtext condition="{current} ++ not{separator} ++ {setup} ++ not{column1pb} ++ {column2set}" x="{areaheight}*0.4 - 0.5" valign="center" width="{areawidth} - {areaheight}*0.4*2 - 0.5" font="{regular}" fontsize="58%" color="{accenttext}" text="{column1}" />
+            </area>
+            <area condition="{setup}" x="{areawidth}*0.6061 - 0.5" width="{areawidth}*0.3339 - 0.5" layer="6">
+                <drawtext condition="not{current} ++ not{separator} ++ {setup} ++ {column2set} ++ not{column2pb}" align="right" valign="center" font="{regular}" fontsize="58%" color="{label2}" text="{column2}" />
+                <drawtext condition="{current} ++ not{separator} ++ {setup} ++ {column2set} ++ not{column2pb}" align="right" valign="center" font="{regular}" fontsize="58%" color="{accenttext}" text="{column2}" />
+            </area>
+        </listelement>
+    </menuitems>
+    <scrollbar>
+        <area condition="lt({height},1000)" x="{areawidth}*0.959 - 0.5" y="17%" width="{areawidth}*0.0025 - 0.5" height="71%" layer="6">
+            <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{track}" />
+            <drawrectangle x="0" y="{offset}/1000*{areaheight}" width="{areawidth} - 0.5" height="{height}/1000*{areaheight}" color="{label2}" />
+        </area>
+    </scrollbar>
+</menudefault>
