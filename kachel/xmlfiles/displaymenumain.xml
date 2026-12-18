@@ -53,8 +53,8 @@
             <drawtext x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.1 - 0.5" font="{light}" fontsize="32%" color="{ontile}" text="{freepercent} %" />
             <drawtext x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.5 - 0.5" font="{regular}" fontsize="12%" color="{ontile2}" text="{tr(free)}" />
             <drawrectangle x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.7 - 0.5" width="{areawidth}*0.9 - 0.5" height="{areaheight}*0.035 - 0.5" color="{tiletrack}" />
-            <drawrectangle condition="not{discalert} ++ gt({usedpercent},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.7 - 0.5" width="{usedpercent}/100*{areawidth}*0.9" height="{areaheight}*0.035 - 0.5" color="{ontile}" />
-            <drawrectangle condition="{discalert}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.7 - 0.5" width="{usedpercent}/100*{areawidth}*0.9" height="{areaheight}*0.035 - 0.5" color="{red}" />
+            <drawrectangle condition="not{discalert} ++ gt({usedpercent},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.7 - 0.5" width="{usedpercent}*0.01*{areawidth}*0.9" height="{areaheight}*0.035 - 0.5" color="{ontile}" />
+            <drawrectangle condition="{discalert}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.7 - 0.5" width="{usedpercent}*0.01*{areawidth}*0.9" height="{areaheight}*0.035 - 0.5" color="{red}" />
             <drawtext x="{areawidth}*0.05 - 0.5" y="{areaheight} - {areaheight}*0.1700 - 0.5" font="{regular}" fontsize="{areaheight}*0.1 - 0.5" color="{ontile}" text="{tr(storage)}" />
         </area>
     </discusage>
@@ -98,7 +98,7 @@
             </area>
             <area x="{areawidth}*0.045 - 0.5" width="31%" layer="6">
                 <drawimage condition="{showmainicons} ++ not{separator}" imagetype="menuicon" path="{icon}_tile" x="{areaheight}*0.3 - 0.5" y="{areaheight}*0.24 - 0.5" width="{areaheight}*0.4 - 0.5" height="{areaheight}*0.4 - 0.5" />
-                <drawtext condition="not{separator}" x="0 + {showmainicons}*{areaheight}*0.75 + {areaheight}*0.32" y="{areaheight}*0.22 - 0.5" width="0 + {areawidth} - {showmainicons}*{areaheight}*0.75 + {areaheight}*0.32 - {areaheight}*0.2" font="{regular}" fontsize="36%" color="{ontile}" text="{label}" />
+                <drawtext condition="not{separator}" x="0 + {showmainicons}*{areaheight}*0.75 + {areaheight}*0.32" y="{areaheight}*0.22 - 0.5" width="0 + {areawidth} - {showmainicons}*{areaheight}*0.75 - {areaheight}*0.32 - {areaheight}*0.2" font="{regular}" fontsize="36%" color="{ontile}" text="{label}" />
                 <drawtext condition="{separator}" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.34 - 0.5" width="{areawidth} - {areaheight}*0.4 - 0.5" font="{semibold}" fontsize="40%" color="{accenttext}" text="{label}" />
             </area>
         </listelement>
@@ -106,7 +106,7 @@
     <scrollbar>
         <area condition="lt({height},1000)" x="36%" y="17%" width="{areawidth}*0.0025 - 0.5" height="71%" layer="6">
             <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{track}" />
-            <drawrectangle x="0" y="{offset}/1000*{areaheight}" width="{areawidth} - 0.5" height="{height}/1000*{areaheight}" color="{label2}" />
+            <drawrectangle x="0" y="{offset}*0.001*{areaheight}" width="{areawidth} - 0.5" height="{height}*0.001*{areaheight}" color="{label2}" />
         </area>
     </scrollbar>
 </menumain>

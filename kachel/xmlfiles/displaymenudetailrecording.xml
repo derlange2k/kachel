@@ -43,7 +43,7 @@
     <scrollbar>
         <area condition="lt({height},1000)" x="{areawidth}*0.959 - 0.5" y="36%" width="{areawidth}*0.0025 - 0.5" height="52%" layer="6">
             <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{track}" />
-            <drawrectangle x="0" y="{offset}/1000*{areaheight}" width="{areawidth} - 0.5" height="{height}/1000*{areaheight}" color="{label2}" />
+            <drawrectangle x="0" y="{offset}*0.001*{areaheight}" width="{areawidth} - 0.5" height="{height}*0.001*{areaheight}" color="{label2}" />
         </area>
     </scrollbar>
 </menudetailedrecording>
