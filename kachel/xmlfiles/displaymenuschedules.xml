@@ -6,59 +6,353 @@
             <drawtext x="0 + {width(pv)} + {areaheight}*0.45" y="24%" width="0 + {areawidth} - {width(pv)} - {areaheight}*0.45" font="{light}" fontsize="64%" color="{label3}" text="{tr(p_channels)}   {tr(p_timers)}   {tr(p_recordings)}" />
         </area>
     </header>
-    <menuitems x="0" y="17%" orientation="vertical" width="100%" height="71%" align="top" numlistelements="8">
+    <menuitems x="0" y="17%" orientation="vertical" width="100%" height="70%" align="top" numlistelements="12">
         <listelement>
-            <area condition="{current} ++ not{separator}" x="{areawidth}*0.045 - 0.5" y="2" width="57%" height="{areaheight} - 4 - 0.5" layer="2">
-                <fill color="{sel}" />
-                <drawrectangle x="0" y="0" width="{areaheight}*0.07 - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+            <area condition="eq({nummenuitem},0)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*0.00317 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
+                <drawrectangle condition="not{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
+                <drawrectangle condition="{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+                <drawrectangle condition="{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{appbar}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{elapsed}/{duration}*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
             </area>
-            <area x="{areawidth}*0.045 - 0.5" width="57%" layer="3">
-                <drawrectangle condition="{showlistlogos} ++ {channellogoexists} ++ not{whatson} ++ not{separator}" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areaheight}*1.75 - 0.5" height="{areaheight}*0.62 - 0.5" color="{logotile}" />
+            <area condition="eq({nummenuitem},0) ++ {current} ++ not{separator}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*0.00317 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
+                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
             </area>
-            <area x="{areawidth}*0.045 - 0.5" width="57%" layer="6">
-                <drawimage condition="{showlistlogos} ++ {channellogoexists} ++ not{whatson} ++ not{separator}" imagetype="channellogo" path="{channelid}" x="{areaheight}*0.4 + {areaheight}*1.75*0.1 - 0.5" y="{areaheight}*0.12 + {areaheight}*0.62*0.1 - 0.5" width="{areaheight}*1.75*0.8 - 0.5" height="{areaheight}*0.62*0.8 - 0.5" />
-                <drawtext condition="not{channellogoexists} ++ not{whatson} ++ not{separator}" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.12 + {areaheight}*0.62*0.24 - 0.5" width="{areaheight}*1.75 - 0.5" font="{semibold}" fontsize="{areaheight}*0.62*0.4 - 0.5" color="{label2}" text="{channelname}" />
-                <drawtext condition="not{showlistlogos} ++ {channellogoexists} ++ not{whatson} ++ not{separator}" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.12 + {areaheight}*0.62*0.24 - 0.5" width="{areaheight}*1.75 - 0.5" font="{semibold}" fontsize="{areaheight}*0.62*0.4 - 0.5" color="{label2}" text="{channelname}" />
-                <drawtext condition="{separator}" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.34 - 0.5" width="{areawidth} - {areaheight}*0.4 - 0.5" font="{semibold}" fontsize="40%" color="{accenttext}" text="{title}" />
-                <drawtext condition="not{current} ++ {whatson} ++ not{separator}" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.1 - 0.5" font="{light}" fontsize="{areaheight}*0.4 - 0.5" color="{label2}" text="{start}" />
-                <drawtext condition="{current} ++ {whatson} ++ not{separator}" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.1 - 0.5" font="{light}" fontsize="{areaheight}*0.4 - 0.5" color="{accenttext}" text="{start}" />
-                <drawrectangle condition="{whatson} ++ not{separator} ++ {running} ++ gt({duration},0)" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.66 - 0.5" width="{areaheight}*0.95 - 0.5" height="{areaheight}*0.07 - 0.5" color="{track}" />
-                <drawrectangle condition="{whatson} ++ not{separator} ++ {running} ++ gt({duration},0)" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.66 - 0.5" width="{elapsed}/{duration}*{areaheight}*0.95" height="{areaheight}*0.07 - 0.5" color="{accent}" />
-                <drawtext condition="not{current} ++ {whatson} ++ not{separator}" x="{areaheight}*0.4 + {areaheight}*1.35 - 0.5" y="{areaheight}*0.06 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*1.35 - {areaheight}*0.8 - 0.5" font="{regular}" fontsize="{areaheight}*0.42 - 0.5" color="{label}" text="{title}" />
-                <drawtext condition="{current} ++ {whatson} ++ not{separator}" x="{areaheight}*0.4 + {areaheight}*1.35 - 0.5" y="{areaheight}*0.06 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*1.35 - {areaheight}*0.8 - 0.5" font="{regular}" fontsize="{areaheight}*0.42 - 0.5" color="{accenttext}" text="{title}" />
-                <drawtext condition="not{current} ++ {whatson} ++ not{separator}" x="{areaheight}*0.4 + {areaheight}*1.35 - 0.5" y="{areaheight}*0.55 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*1.35 - {areaheight}*0.8 - 0.5" font="{regular}" fontsize="{areaheight}*0.3 - 0.5" color="{label2}" text="{shorttext}" />
-                <drawtext condition="{current} ++ {whatson} ++ not{separator}" x="{areaheight}*0.4 + {areaheight}*1.35 - 0.5" y="{areaheight}*0.55 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*1.35 - {areaheight}*0.8 - 0.5" font="{regular}" fontsize="{areaheight}*0.3 - 0.5" color="{label2}" text="{shorttext}" />
-                <drawrectangle condition="not{whatson} ++ not{separator} ++ {running} ++ gt({duration},0)" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.82 - 0.5" width="{areaheight}*1.75 - 0.5" height="{areaheight}*0.06 - 0.5" color="{track}" />
-                <drawrectangle condition="not{whatson} ++ not{separator} ++ {running} ++ gt({duration},0)" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.82 - 0.5" width="{elapsed}/{duration}*{areaheight}*1.75" height="{areaheight}*0.06 - 0.5" color="{accent}" />
-                <drawtext condition="not{current} ++ not{whatson} ++ not{separator}" x="{areaheight}*0.4 + {areaheight}*2.0 - 0.5" y="{areaheight}*0.03 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*2.0 - {areaheight}*0.8 - 0.5" font="{semibold}" fontsize="{areaheight}*0.24 - 0.5" color="{label3}" text="{channelname}" />
-                <drawtext condition="{current} ++ not{whatson} ++ not{separator}" x="{areaheight}*0.4 + {areaheight}*2.0 - 0.5" y="{areaheight}*0.03 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*2.0 - {areaheight}*0.8 - 0.5" font="{semibold}" fontsize="{areaheight}*0.24 - 0.5" color="{label2}" text="{channelname}" />
-                <drawtext condition="not{current} ++ not{whatson} ++ not{separator}" x="{areaheight}*0.4 + {areaheight}*2.0 - 0.5" y="{areaheight}*0.25 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*2.0 - {areaheight}*0.8 - 0.5" font="{regular}" fontsize="{areaheight}*0.38 - 0.5" color="{label}" text="{title}" />
-                <drawtext condition="{current} ++ not{whatson} ++ not{separator}" x="{areaheight}*0.4 + {areaheight}*2.0 - 0.5" y="{areaheight}*0.25 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*2.0 - {areaheight}*0.8 - 0.5" font="{regular}" fontsize="{areaheight}*0.38 - 0.5" color="{accenttext}" text="{title}" />
-                <drawtext condition="not{current} ++ not{whatson} ++ not{separator}" x="{areaheight}*0.4 + {areaheight}*2.0 - 0.5" y="{areaheight}*0.64 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*2.0 - {areaheight}*0.8 - 0.5" font="{regular}" fontsize="{areaheight}*0.28 - 0.5" color="{label2}" text="{start} – {stop}   {shorttext}" />
-                <drawtext condition="{current} ++ not{whatson} ++ not{separator}" x="{areaheight}*0.4 + {areaheight}*2.0 - 0.5" y="{areaheight}*0.64 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*2.0 - {areaheight}*0.8 - 0.5" font="{regular}" fontsize="{areaheight}*0.28 - 0.5" color="{label2}" text="{start} – {stop}   {shorttext}" />
-                <drawrectangle condition="{timerfull} ++ not{separator}" x="{areawidth} - {areaheight}*0.3 - {areaheight}*0.2 - 0.5" y="{areaheight}*0.4 - 0.5" width="{areaheight}*0.2 - 0.5" height="{areaheight}*0.2 - 0.5" color="{red}" />
-                <drawrectangle condition="{timerpartitial} ++ not{separator}" x="{areawidth} - {areaheight}*0.3 - {areaheight}*0.2 - 0.5" y="{areaheight}*0.4 - 0.5" width="{areaheight}*0.2 - 0.5" height="{areaheight}*0.2 - 0.5" color="{orange}" />
+            <area condition="eq({nummenuitem},0)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*0.00317 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawimage condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.09 - 0.5" width="{areaheight}*0.52 - 0.5" height="{areaheight}*0.27 - 0.5" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" x="{areawidth}*0.05 + {areaheight}*0.6 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth}*0.65 - {areaheight}*0.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.145 - 0.5" color="{ontile2}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ not{channellogoexists}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ not{showlistlogos}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ {whatson}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.05 - 0.5" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{start}" />
+                <drawtextbox condition="not{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.2 - 0.5" color="{ontile}" text="{title}" />
+                <drawtextbox condition="{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.1 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.24 - 0.5" color="{label}" text="{title}" />
+                <drawrectangle condition="not{separator} ++ {timerfull}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{red}" />
+                <drawrectangle condition="not{separator} ++ {timerpartitial}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{orange}" />
+            </area>
+            <area condition="eq({nummenuitem},0) ++ not{separator} ++ not{whatson}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*0.00317 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.19 - 0.5" color="{ontile}" text="{start}" />
+            </area>
+            <area condition="eq({nummenuitem},1)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*2.06667 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
+                <drawrectangle condition="not{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
+                <drawrectangle condition="{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+                <drawrectangle condition="{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{appbar}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{elapsed}/{duration}*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
+            </area>
+            <area condition="eq({nummenuitem},1) ++ {current} ++ not{separator}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*2.06667 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
+                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+            </area>
+            <area condition="eq({nummenuitem},1)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*2.06667 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawimage condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.09 - 0.5" width="{areaheight}*0.52 - 0.5" height="{areaheight}*0.27 - 0.5" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" x="{areawidth}*0.05 + {areaheight}*0.6 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth}*0.65 - {areaheight}*0.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.145 - 0.5" color="{ontile2}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ not{channellogoexists}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ not{showlistlogos}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ {whatson}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.05 - 0.5" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{start}" />
+                <drawtextbox condition="not{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.2 - 0.5" color="{ontile}" text="{title}" />
+                <drawtextbox condition="{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.1 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.24 - 0.5" color="{label}" text="{title}" />
+                <drawrectangle condition="not{separator} ++ {timerfull}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{red}" />
+                <drawrectangle condition="not{separator} ++ {timerpartitial}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{orange}" />
+            </area>
+            <area condition="eq({nummenuitem},1) ++ not{separator} ++ not{whatson}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*2.06667 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.19 - 0.5" color="{ontile}" text="{start}" />
+            </area>
+            <area condition="eq({nummenuitem},2)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*4.13016 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
+                <drawrectangle condition="not{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
+                <drawrectangle condition="{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+                <drawrectangle condition="{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{appbar}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{elapsed}/{duration}*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
+            </area>
+            <area condition="eq({nummenuitem},2) ++ {current} ++ not{separator}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*4.13016 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
+                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+            </area>
+            <area condition="eq({nummenuitem},2)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*4.13016 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawimage condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.09 - 0.5" width="{areaheight}*0.52 - 0.5" height="{areaheight}*0.27 - 0.5" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" x="{areawidth}*0.05 + {areaheight}*0.6 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth}*0.65 - {areaheight}*0.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.145 - 0.5" color="{ontile2}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ not{channellogoexists}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ not{showlistlogos}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ {whatson}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.05 - 0.5" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{start}" />
+                <drawtextbox condition="not{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.2 - 0.5" color="{ontile}" text="{title}" />
+                <drawtextbox condition="{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.1 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.24 - 0.5" color="{label}" text="{title}" />
+                <drawrectangle condition="not{separator} ++ {timerfull}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{red}" />
+                <drawrectangle condition="not{separator} ++ {timerpartitial}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{orange}" />
+            </area>
+            <area condition="eq({nummenuitem},2) ++ not{separator} ++ not{whatson}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*4.13016 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.19 - 0.5" color="{ontile}" text="{start}" />
+            </area>
+            <area condition="eq({nummenuitem},3)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*6.19365 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
+                <drawrectangle condition="not{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
+                <drawrectangle condition="{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+                <drawrectangle condition="{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{appbar}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{elapsed}/{duration}*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
+            </area>
+            <area condition="eq({nummenuitem},3) ++ {current} ++ not{separator}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*6.19365 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
+                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+            </area>
+            <area condition="eq({nummenuitem},3)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*6.19365 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawimage condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.09 - 0.5" width="{areaheight}*0.52 - 0.5" height="{areaheight}*0.27 - 0.5" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" x="{areawidth}*0.05 + {areaheight}*0.6 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth}*0.65 - {areaheight}*0.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.145 - 0.5" color="{ontile2}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ not{channellogoexists}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ not{showlistlogos}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ {whatson}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.05 - 0.5" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{start}" />
+                <drawtextbox condition="not{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.2 - 0.5" color="{ontile}" text="{title}" />
+                <drawtextbox condition="{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.1 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.24 - 0.5" color="{label}" text="{title}" />
+                <drawrectangle condition="not{separator} ++ {timerfull}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{red}" />
+                <drawrectangle condition="not{separator} ++ {timerpartitial}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{orange}" />
+            </area>
+            <area condition="eq({nummenuitem},3) ++ not{separator} ++ not{whatson}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*6.19365 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.19 - 0.5" color="{ontile}" text="{start}" />
+            </area>
+            <area condition="eq({nummenuitem},4)" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*3.99683 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
+                <drawrectangle condition="not{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
+                <drawrectangle condition="{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+                <drawrectangle condition="{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{appbar}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{elapsed}/{duration}*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
+            </area>
+            <area condition="eq({nummenuitem},4) ++ {current} ++ not{separator}" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*3.99683 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
+                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+            </area>
+            <area condition="eq({nummenuitem},4)" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*3.99683 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawimage condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.09 - 0.5" width="{areaheight}*0.52 - 0.5" height="{areaheight}*0.27 - 0.5" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" x="{areawidth}*0.05 + {areaheight}*0.6 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth}*0.65 - {areaheight}*0.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.145 - 0.5" color="{ontile2}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ not{channellogoexists}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ not{showlistlogos}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ {whatson}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.05 - 0.5" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{start}" />
+                <drawtextbox condition="not{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.2 - 0.5" color="{ontile}" text="{title}" />
+                <drawtextbox condition="{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.1 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.24 - 0.5" color="{label}" text="{title}" />
+                <drawrectangle condition="not{separator} ++ {timerfull}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{red}" />
+                <drawrectangle condition="not{separator} ++ {timerpartitial}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{orange}" />
+            </area>
+            <area condition="eq({nummenuitem},4) ++ not{separator} ++ not{whatson}" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*3.99683 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.19 - 0.5" color="{ontile}" text="{start}" />
+            </area>
+            <area condition="eq({nummenuitem},5)" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*1.93333 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
+                <drawrectangle condition="not{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
+                <drawrectangle condition="{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+                <drawrectangle condition="{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{appbar}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{elapsed}/{duration}*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
+            </area>
+            <area condition="eq({nummenuitem},5) ++ {current} ++ not{separator}" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*1.93333 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
+                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+            </area>
+            <area condition="eq({nummenuitem},5)" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*1.93333 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawimage condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.09 - 0.5" width="{areaheight}*0.52 - 0.5" height="{areaheight}*0.27 - 0.5" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" x="{areawidth}*0.05 + {areaheight}*0.6 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth}*0.65 - {areaheight}*0.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.145 - 0.5" color="{ontile2}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ not{channellogoexists}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ not{showlistlogos}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ {whatson}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.05 - 0.5" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{start}" />
+                <drawtextbox condition="not{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.2 - 0.5" color="{ontile}" text="{title}" />
+                <drawtextbox condition="{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.1 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.24 - 0.5" color="{label}" text="{title}" />
+                <drawrectangle condition="not{separator} ++ {timerfull}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{red}" />
+                <drawrectangle condition="not{separator} ++ {timerpartitial}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{orange}" />
+            </area>
+            <area condition="eq({nummenuitem},5) ++ not{separator} ++ not{whatson}" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*1.93333 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.19 - 0.5" color="{ontile}" text="{start}" />
+            </area>
+            <area condition="eq({nummenuitem},6)" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*0.13016 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
+                <drawrectangle condition="not{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
+                <drawrectangle condition="{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+                <drawrectangle condition="{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{appbar}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{elapsed}/{duration}*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
+            </area>
+            <area condition="eq({nummenuitem},6) ++ {current} ++ not{separator}" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*0.13016 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
+                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+            </area>
+            <area condition="eq({nummenuitem},6)" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*0.13016 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawimage condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.09 - 0.5" width="{areaheight}*0.52 - 0.5" height="{areaheight}*0.27 - 0.5" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" x="{areawidth}*0.05 + {areaheight}*0.6 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth}*0.65 - {areaheight}*0.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.145 - 0.5" color="{ontile2}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ not{channellogoexists}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ not{showlistlogos}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ {whatson}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.05 - 0.5" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{start}" />
+                <drawtextbox condition="not{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.2 - 0.5" color="{ontile}" text="{title}" />
+                <drawtextbox condition="{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.1 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.24 - 0.5" color="{label}" text="{title}" />
+                <drawrectangle condition="not{separator} ++ {timerfull}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{red}" />
+                <drawrectangle condition="not{separator} ++ {timerpartitial}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{orange}" />
+            </area>
+            <area condition="eq({nummenuitem},6) ++ not{separator} ++ not{whatson}" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*0.13016 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.19 - 0.5" color="{ontile}" text="{start}" />
+            </area>
+            <area condition="eq({nummenuitem},7)" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*2.19365 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
+                <drawrectangle condition="not{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
+                <drawrectangle condition="{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+                <drawrectangle condition="{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{appbar}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{elapsed}/{duration}*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
+            </area>
+            <area condition="eq({nummenuitem},7) ++ {current} ++ not{separator}" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*2.19365 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
+                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+            </area>
+            <area condition="eq({nummenuitem},7)" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*2.19365 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawimage condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.09 - 0.5" width="{areaheight}*0.52 - 0.5" height="{areaheight}*0.27 - 0.5" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" x="{areawidth}*0.05 + {areaheight}*0.6 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth}*0.65 - {areaheight}*0.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.145 - 0.5" color="{ontile2}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ not{channellogoexists}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ not{showlistlogos}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ {whatson}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.05 - 0.5" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{start}" />
+                <drawtextbox condition="not{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.2 - 0.5" color="{ontile}" text="{title}" />
+                <drawtextbox condition="{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.1 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.24 - 0.5" color="{label}" text="{title}" />
+                <drawrectangle condition="not{separator} ++ {timerfull}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{red}" />
+                <drawrectangle condition="not{separator} ++ {timerpartitial}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{orange}" />
+            </area>
+            <area condition="eq({nummenuitem},7) ++ not{separator} ++ not{whatson}" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*2.19365 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.19 - 0.5" color="{ontile}" text="{start}" />
+            </area>
+            <area condition="eq({nummenuitem},8)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*7.99683 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
+                <drawrectangle condition="not{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
+                <drawrectangle condition="{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+                <drawrectangle condition="{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{appbar}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{elapsed}/{duration}*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
+            </area>
+            <area condition="eq({nummenuitem},8) ++ {current} ++ not{separator}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*7.99683 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
+                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+            </area>
+            <area condition="eq({nummenuitem},8)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*7.99683 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawimage condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.09 - 0.5" width="{areaheight}*0.52 - 0.5" height="{areaheight}*0.27 - 0.5" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" x="{areawidth}*0.05 + {areaheight}*0.6 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth}*0.65 - {areaheight}*0.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.145 - 0.5" color="{ontile2}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ not{channellogoexists}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ not{showlistlogos}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ {whatson}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.05 - 0.5" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{start}" />
+                <drawtextbox condition="not{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.2 - 0.5" color="{ontile}" text="{title}" />
+                <drawtextbox condition="{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.1 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.24 - 0.5" color="{label}" text="{title}" />
+                <drawrectangle condition="not{separator} ++ {timerfull}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{red}" />
+                <drawrectangle condition="not{separator} ++ {timerpartitial}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{orange}" />
+            </area>
+            <area condition="eq({nummenuitem},8) ++ not{separator} ++ not{whatson}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*7.99683 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.19 - 0.5" color="{ontile}" text="{start}" />
+            </area>
+            <area condition="eq({nummenuitem},9)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*5.93333 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
+                <drawrectangle condition="not{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
+                <drawrectangle condition="{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+                <drawrectangle condition="{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{appbar}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{elapsed}/{duration}*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
+            </area>
+            <area condition="eq({nummenuitem},9) ++ {current} ++ not{separator}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*5.93333 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
+                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+            </area>
+            <area condition="eq({nummenuitem},9)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*5.93333 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawimage condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.09 - 0.5" width="{areaheight}*0.52 - 0.5" height="{areaheight}*0.27 - 0.5" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" x="{areawidth}*0.05 + {areaheight}*0.6 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth}*0.65 - {areaheight}*0.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.145 - 0.5" color="{ontile2}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ not{channellogoexists}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ not{showlistlogos}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ {whatson}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.05 - 0.5" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{start}" />
+                <drawtextbox condition="not{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.2 - 0.5" color="{ontile}" text="{title}" />
+                <drawtextbox condition="{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.1 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.24 - 0.5" color="{label}" text="{title}" />
+                <drawrectangle condition="not{separator} ++ {timerfull}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{red}" />
+                <drawrectangle condition="not{separator} ++ {timerpartitial}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{orange}" />
+            </area>
+            <area condition="eq({nummenuitem},9) ++ not{separator} ++ not{whatson}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*5.93333 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.19 - 0.5" color="{ontile}" text="{start}" />
+            </area>
+            <area condition="eq({nummenuitem},10)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*3.86984 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
+                <drawrectangle condition="not{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
+                <drawrectangle condition="{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+                <drawrectangle condition="{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{appbar}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{elapsed}/{duration}*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
+            </area>
+            <area condition="eq({nummenuitem},10) ++ {current} ++ not{separator}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*3.86984 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
+                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+            </area>
+            <area condition="eq({nummenuitem},10)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*3.86984 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawimage condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.09 - 0.5" width="{areaheight}*0.52 - 0.5" height="{areaheight}*0.27 - 0.5" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" x="{areawidth}*0.05 + {areaheight}*0.6 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth}*0.65 - {areaheight}*0.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.145 - 0.5" color="{ontile2}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ not{channellogoexists}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ not{showlistlogos}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ {whatson}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.05 - 0.5" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{start}" />
+                <drawtextbox condition="not{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.2 - 0.5" color="{ontile}" text="{title}" />
+                <drawtextbox condition="{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.1 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.24 - 0.5" color="{label}" text="{title}" />
+                <drawrectangle condition="not{separator} ++ {timerfull}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{red}" />
+                <drawrectangle condition="not{separator} ++ {timerpartitial}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{orange}" />
+            </area>
+            <area condition="eq({nummenuitem},10) ++ not{separator} ++ not{whatson}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*3.86984 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.19 - 0.5" color="{ontile}" text="{start}" />
+            </area>
+            <area condition="eq({nummenuitem},11)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*1.80635 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
+                <drawrectangle condition="not{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
+                <drawrectangle condition="{current} ++ not{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+                <drawrectangle condition="{separator}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{appbar}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
+                <drawrectangle condition="not{separator} ++ {running} ++ gt({duration},0)" x="0" y="{areaheight}*0.955 - 0.5" width="{elapsed}/{duration}*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
+            </area>
+            <area condition="eq({nummenuitem},11) ++ {current} ++ not{separator}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*1.80635 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
+                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+            </area>
+            <area condition="eq({nummenuitem},11)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*1.80635 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawimage condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.09 - 0.5" width="{areaheight}*0.52 - 0.5" height="{areaheight}*0.27 - 0.5" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ {showlistlogos}" x="{areawidth}*0.05 + {areaheight}*0.6 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth}*0.65 - {areaheight}*0.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.145 - 0.5" color="{ontile2}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ not{channellogoexists}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ not{whatson} ++ {channellogoexists} ++ not{showlistlogos}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth}*0.65 - 0.5" font="{semibold}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtext condition="not{separator} ++ {whatson}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.05 - 0.5" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{start}" />
+                <drawtextbox condition="not{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.2 - 0.5" color="{ontile}" text="{title}" />
+                <drawtextbox condition="{separator}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.1 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.24 - 0.5" color="{label}" text="{title}" />
+                <drawrectangle condition="not{separator} ++ {timerfull}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{red}" />
+                <drawrectangle condition="not{separator} ++ {timerpartitial}" x="{areawidth}*0.95 - {areaheight}*0.11 - 0.5" y="{areaheight}*0.78 - 0.5" width="{areaheight}*0.11 - 0.5" height="{areaheight}*0.11 - 0.5" color="{orange}" />
+            </area>
+            <area condition="eq({nummenuitem},11) ++ not{separator} ++ not{whatson}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*1.80635 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
+                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.19 - 0.5" color="{ontile}" text="{start}" />
             </area>
         </listelement>
         <currentelement delay="100">
-            <area x="65%" y="0" width="{areawidth}*0.305 - 0.5" height="100%" layer="2">
-                <drawrectangle condition="{channellogoexists}" x="0" y="0" width="{areaheight}*0.3 - 0.5" height="{areaheight}*0.17 - 0.5" color="{logotile}" />
+            <area x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="100%" layer="2">
+                <fill color="{accent}" />
+                <drawrectangle condition="{running} ++ gt({duration},0)" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.45 - 0.5" width="{areawidth}*0.88 - 0.5" height="{areaheight}*0.008 - 0.5" color="{tiletrack}" />
+                <drawrectangle condition="{running} ++ gt({duration},0)" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.45 - 0.5" width="{elapsed}/{duration}*{areawidth}*0.88" height="{areaheight}*0.008 - 0.5" color="{ontile}" />
             </area>
-            <area x="65%" y="0" width="{areawidth}*0.305 - 0.5" height="100%" layer="6">
-                <drawimage condition="{channellogoexists}" imagetype="channellogo" path="{channelid}" x="0 + {areaheight}*0.3*0.1 - 0.5" y="0 + {areaheight}*0.17*0.1 - 0.5" width="{areaheight}*0.3*0.8 - 0.5" height="{areaheight}*0.17*0.8 - 0.5" />
-                <drawtext condition="{channellogoexists}" x="{areaheight}*0.33 - 0.5" y="{areaheight}*0.065 - 0.5" width="{areawidth} - {areaheight}*0.33 - 0.5" font="{semibold}" fontsize="{areaheight}*0.04 - 0.5" color="{label2}" text="{channelname}" />
-                <drawtext condition="not{channellogoexists}" x="0" y="{areaheight}*0.065 - 0.5" width="{areawidth} - 0.5" font="{semibold}" fontsize="{areaheight}*0.04 - 0.5" color="{label2}" text="{channelname}" />
-                <drawtextbox x="0" y="{areaheight}*0.21 - 0.5" width="{areawidth} - 0.5" maxlines="1" font="{light}" fontsize="{areaheight}*0.066 - 0.5" color="{label}" text="{title}" />
-                <drawtext x="0" y="{areaheight}*0.37 - 0.5" width="{areawidth} - 0.5" font="{regular}" fontsize="{areaheight}*0.038 - 0.5" color="{accenttext}" text="{day} {date}  ·  {start} – {stop}  ·  {duration} {tr(min)}" />
-                <drawrectangle condition="{running} ++ gt({duration},0)" x="0" y="{areaheight}*0.425 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.006 - 0.5" color="{track}" />
-                <drawrectangle condition="{running} ++ gt({duration},0)" x="0" y="{areaheight}*0.425 - 0.5" width="{elapsed}/{duration}*{areawidth}" height="{areaheight}*0.006 - 0.5" color="{accent}" />
-                <drawtext x="0" y="{areaheight}*0.45 - 0.5" width="{areawidth} - 0.5" font="{semibold}" fontsize="{areaheight}*0.04 - 0.5" color="{label}" text="{shorttext}" />
-                <drawtextbox x="0" y="{areaheight}*0.52 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.48 - 0.5" font="{regular}" fontsize="{areaheight}*0.04 - 0.5" color="{label2}" text="{description}" />
+            <area x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="100%" layer="6">
+                <drawimage condition="{channellogoexists}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.045 - 0.5" width="{areaheight}*0.22 - 0.5" height="{areaheight}*0.12 - 0.5" />
+                <drawtext condition="{channellogoexists}" x="{areawidth}*0.06 + {areaheight}*0.25 - 0.5" y="{areaheight}*0.085 - 0.5" width="{areawidth}*0.88 - {areaheight}*0.25 - 0.5" font="{regular}" fontsize="{areaheight}*0.04 - 0.5" color="{ontile2}" text="{channelname}" />
+                <drawtext condition="not{channellogoexists}" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areawidth}*0.88 - 0.5" font="{light}" fontsize="{areaheight}*0.06 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtextbox x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.2 - 0.5" width="{areawidth}*0.88 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.075 - 0.5" color="{ontile}" text="{title}" />
+                <drawtext name="zt" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.385 - 0.5" font="{semibold}" fontsize="{areaheight}*0.042 - 0.5" color="{ontile}" text="{start} – {stop}" />
+                <drawtext x="0 + {areawidth}*0.06 + {width(zt)} + {areaheight}*0.03" y="{areaheight}*0.385 - 0.5" font="{regular}" fontsize="{areaheight}*0.042 - 0.5" color="{ontile2}" text="{day} {date}  ·  {duration} {tr(min)}" />
+                <drawtext x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.485 - 0.5" width="{areawidth}*0.88 - 0.5" font="{semibold}" fontsize="{areaheight}*0.04 - 0.5" color="{ontile}" text="{shorttext}" />
+                <drawtextbox x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.55 - 0.5" width="{areawidth}*0.88 - 0.5" height="{areaheight}*0.42 - 0.5" font="{regular}" fontsize="{areaheight}*0.04 - 0.5" color="{ontile2}" text="{description}" />
             </area>
         </currentelement>
     </menuitems>
     <scrollbar>
-        <area condition="lt({height},1000)" x="{areawidth}*0.624 - 0.5" y="17%" width="{areawidth}*0.0025 - 0.5" height="71%" layer="6">
+        <area condition="lt({height},1000)" x="{areawidth}*0.959 - 0.5" y="17%" width="{areawidth}*0.0025 - 0.5" height="70%" layer="6">
             <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{track}" />
             <drawrectangle x="0" y="{offset}*0.001*{areaheight}" width="{areawidth} - 0.5" height="{height}*0.001*{areaheight}" color="{label2}" />
         </area>

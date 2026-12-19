@@ -3,7 +3,8 @@
 Flache Kacheln in einer Akzentfarbe auf schwarzem Grund, Listen als „Pivot“ mit großer, leichter Überschrift, unten eine App-Leiste mit runden Farbtasten-Knöpfen. Alle Symbole sind selbst gezeichnet, es werden keine Microsoft-Grafiken verwendet.
 
 - **Startseite:** links die Menüpunkte als breite Akzent-Kacheln (Auswahl mit weißem Rahmen), rechts Live-Kacheln für „jetzt läuft“, Uhr, Speicher, Timer, zuletzt aufgenommen und Auslastung.
-- **Programm, Kanäle, Timer, Aufnahmen:** Pivot-Kopf (z. B. „programm  kanäle timer aufnahmen“), Liste links mit Akzentstreifen an der Auswahl, rechts die Details mit dem Senderlogo auf einer Akzent-Kachel.
+- **Programm:** Kachelwand wie auf dem Startbildschirm. Links eine große Live-Kachel mit der gewählten Sendung, rechts 12 Programmkacheln. Hoch/Runter geht spaltenweise durch die Wand, Links/Rechts blättert.
+- **Kanäle, Timer, Aufnahmen:** Pivot-Kopf (z. B. „kanäle  timer aufnahmen programm“), Liste links mit Akzentstreifen an der Auswahl, rechts die Details mit dem Senderlogo auf einer Akzent-Kachel.
 - **Kanalinfo und Wiedergabe:** flacher Balken unten mit quadratischer Akzent-Kachel (Logo bzw. Wiedergabesymbol), Kennzeichen REC, TXT, Dolby, 16:9, HD und Schloss.
 - **Lautstärke** als Flyout oben links, **Meldungen** als Banner am oberen Rand.
 - **Themen:** Kobalt (Standard), Rot, Grün, Orange und Hell.
