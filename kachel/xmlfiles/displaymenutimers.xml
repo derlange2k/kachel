@@ -6,47 +6,92 @@
             <drawtext x="0 + {width(pv)} + {areaheight}*0.45" y="24%" width="0 + {areawidth} - {width(pv)} - {areaheight}*0.45" font="{light}" fontsize="64%" color="{label3}" text="{tr(p_recordings)}   {tr(p_schedules)}   {tr(p_channels)}" />
         </area>
     </header>
-    <menuitems x="0" y="17%" orientation="vertical" width="100%" height="71%" align="top" numlistelements="8">
+    <menuitems x="0" y="17%" orientation="vertical" width="100%" height="{areaheight}*0.71112 - 0.5" align="top" numlistelements="6">
         <listelement>
-            <area condition="{current}" x="{areawidth}*0.045 - 0.5" y="2" width="57%" height="{areaheight} - 4 - 0.5" layer="2">
-                <fill color="{sel}" />
-                <drawrectangle x="0" y="0" width="{areaheight}*0.07 - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+            <area x="{areawidth}*0.375 - 0.5" y="0" width="{areawidth}*0.5799 - 0.5" height="{areaheight}*0.87656 - 0.5" layer="2">
+                <drawrectangle condition="{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
+                <drawrectangle condition="not{current} ++ {flagactive}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
+                <drawrectangle condition="not{flagactive} ++ not{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{appbar}" />
             </area>
-            <area x="{areawidth}*0.045 - 0.5" width="57%" layer="3">
-                <drawrectangle condition="{showlistlogos} ++ {channellogoexists}" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.19 - 0.5" width="{areaheight}*1.75 - 0.5" height="{areaheight}*0.62 - 0.5" color="{logotile}" />
+            <area condition="{current}" x="{areawidth}*0.375 - 0.5" y="0" width="{areawidth}*0.5799 - 0.5" height="{areaheight}*0.87656 - 0.5" layer="3">
+                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
+                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
             </area>
-            <area x="{areawidth}*0.045 - 0.5" width="57%" layer="6">
-                <drawimage condition="{showlistlogos} ++ {channellogoexists}" imagetype="channellogo" path="{channelid}" x="{areaheight}*0.4 + {areaheight}*1.75*0.1 - 0.5" y="{areaheight}*0.19 + {areaheight}*0.62*0.1 - 0.5" width="{areaheight}*1.75*0.8 - 0.5" height="{areaheight}*0.62*0.8 - 0.5" />
-                <drawtext condition="not{channellogoexists}" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.19 + {areaheight}*0.62*0.24 - 0.5" width="{areaheight}*1.75 - 0.5" font="{semibold}" fontsize="{areaheight}*0.62*0.4 - 0.5" color="{label2}" text="{channelname}" />
-                <drawtext condition="not{showlistlogos} ++ {channellogoexists}" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.19 + {areaheight}*0.62*0.24 - 0.5" width="{areaheight}*1.75 - 0.5" font="{semibold}" fontsize="{areaheight}*0.62*0.4 - 0.5" color="{label2}" text="{channelname}" />
-                <drawtext condition="not{current} ++ {flagactive}" x="{areaheight}*0.4 + {areaheight}*2.0 - 0.5" y="{areaheight}*0.06 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*2.0 - {areaheight}*1.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.42 - 0.5" color="{label}" text="{title}" />
-                <drawtext condition="not{current} ++ not{flagactive}" x="{areaheight}*0.4 + {areaheight}*2.0 - 0.5" y="{areaheight}*0.06 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*2.0 - {areaheight}*1.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.42 - 0.5" color="{label3}" text="{title}" />
-                <drawtext condition="{current}" x="{areaheight}*0.4 + {areaheight}*2.0 - 0.5" y="{areaheight}*0.06 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*2.0 - {areaheight}*1.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.42 - 0.5" color="{accenttext}" text="{title}" />
-                <drawtext condition="not{current}" x="{areaheight}*0.4 + {areaheight}*2.0 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*2.0 - {areaheight}*1.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.3 - 0.5" color="{label2}" text="{dayname} {day}.{month}.  ·  {timerstart} – {timerstop}" />
-                <drawtext condition="{current}" x="{areaheight}*0.4 + {areaheight}*2.0 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*0.4 - {areaheight}*2.0 - {areaheight}*1.6 - 0.5" font="{regular}" fontsize="{areaheight}*0.3 - 0.5" color="{label2}" text="{dayname} {day}.{month}.  ·  {timerstart} – {timerstop}" />
-                <drawrectangle condition="{flagrecording}" x="{areawidth} - {areaheight}*0.5 - 0.5" y="{areaheight}*0.4 - 0.5" width="{areaheight}*0.2 - 0.5" height="{areaheight}*0.2 - 0.5" color="{red}" />
-                <drawtext condition="{flagvps} ++ not{flagrecording}" x="{areawidth} - {areaheight}*1.2 - 0.5" y="{areaheight}*0.14 - 0.5" font="{semibold}" fontsize="{areaheight}*0.28 - 0.5" color="{label3}" text="VPS" />
-                <drawtext condition="not{flagactive}" x="{areawidth} - {areaheight}*1.6 - 0.5" y="{areaheight}*0.56 - 0.5" font="{regular}" fontsize="{areaheight}*0.3 - 0.5" color="{label3}" text="{tr(inactive)}" />
+            <area x="{areawidth}*0.375 - 0.5" y="0" width="{areawidth}*0.5799 - 0.5" height="{areaheight}*0.87656 - 0.5" layer="6">
+                <drawimage condition="{channellogoexists} ++ {showlistlogos}" imagetype="channellogo" path="{channelid}" x="{areaheight}*0.2 - 0.5" y="{areaheight}*0.17 - 0.5" width="{areaheight}*0.88 - 0.5" height="{areaheight}*0.66 - 0.5" />
+                <drawtext condition="{flagactive}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{title}" />
+                <drawtext condition="not{flagactive} ++ {current}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{title}" />
+                <drawtext condition="not{flagactive} ++ not{current}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.31 - 0.5" color="{label2}" text="{title}" />
+                <drawtext condition="{flagactive} ++ isset{dayname} ++ {channellogoexists} ++ {showlistlogos}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="{dayname} {day}.{month}." />
+                <drawtext condition="not{flagactive} ++ {current} ++ isset{dayname} ++ {channellogoexists} ++ {showlistlogos}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="{dayname} {day}.{month}." />
+                <drawtext condition="not{flagactive} ++ not{current} ++ isset{dayname} ++ {channellogoexists} ++ {showlistlogos}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{label2}" text="{dayname} {day}.{month}." />
+                <drawtext condition="{flagactive} ++ isset{dayname} ++ not{channellogoexists}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="{dayname} {day}.{month}.  ·  {channelname}" />
+                <drawtext condition="not{flagactive} ++ {current} ++ isset{dayname} ++ not{channellogoexists}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="{dayname} {day}.{month}.  ·  {channelname}" />
+                <drawtext condition="not{flagactive} ++ not{current} ++ isset{dayname} ++ not{channellogoexists}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{label2}" text="{dayname} {day}.{month}.  ·  {channelname}" />
+                <drawtext condition="{flagactive} ++ isset{dayname} ++ {channellogoexists} ++ not{showlistlogos}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="{dayname} {day}.{month}.  ·  {channelname}" />
+                <drawtext condition="not{flagactive} ++ {current} ++ isset{dayname} ++ {channellogoexists} ++ not{showlistlogos}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="{dayname} {day}.{month}.  ·  {channelname}" />
+                <drawtext condition="not{flagactive} ++ not{current} ++ isset{dayname} ++ {channellogoexists} ++ not{showlistlogos}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{label2}" text="{dayname} {day}.{month}.  ·  {channelname}" />
+                <drawtext condition="{flagactive} ++ empty{dayname} ++ {channellogoexists} ++ {showlistlogos}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="{day}" />
+                <drawtext condition="not{flagactive} ++ {current} ++ empty{dayname} ++ {channellogoexists} ++ {showlistlogos}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="{day}" />
+                <drawtext condition="not{flagactive} ++ not{current} ++ empty{dayname} ++ {channellogoexists} ++ {showlistlogos}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{label2}" text="{day}" />
+                <drawtext condition="{flagactive} ++ empty{dayname} ++ not{channellogoexists}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="{day}  ·  {channelname}" />
+                <drawtext condition="not{flagactive} ++ {current} ++ empty{dayname} ++ not{channellogoexists}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="{day}  ·  {channelname}" />
+                <drawtext condition="not{flagactive} ++ not{current} ++ empty{dayname} ++ not{channellogoexists}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{label2}" text="{day}  ·  {channelname}" />
+                <drawtext condition="{flagactive} ++ empty{dayname} ++ {channellogoexists} ++ not{showlistlogos}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="{day}  ·  {channelname}" />
+                <drawtext condition="not{flagactive} ++ {current} ++ empty{dayname} ++ {channellogoexists} ++ not{showlistlogos}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="{day}  ·  {channelname}" />
+                <drawtext condition="not{flagactive} ++ not{current} ++ empty{dayname} ++ {channellogoexists} ++ not{showlistlogos}" x="{areaheight}*1.3 - 0.5" y="{areaheight}*0.56 - 0.5" width="{areawidth} - {areaheight}*4.1 - 0.5" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{label2}" text="{day}  ·  {channelname}" />
+            </area>
+            <area x="{areawidth}*0.375 - 0.5" y="0" width="{areawidth}*0.5699 - 0.5" height="{areaheight}*0.87656 - 0.5" layer="6">
+                <drawtext condition="{flagactive}" y="{areaheight}*0.14 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{timerstart} – {timerstop}" />
+                <drawtext condition="not{flagactive} ++ {current}" y="{areaheight}*0.14 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{ontile}" text="{timerstart} – {timerstop}" />
+                <drawtext condition="not{flagactive} ++ not{current}" y="{areaheight}*0.14 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.31 - 0.5" color="{label2}" text="{timerstart} – {timerstop}" />
+                <drawtext condition="{flagactive} ++ not{flagactive}" y="{areaheight}*0.56 - 0.5" align="right" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="{tr(inactive)}" />
+                <drawtext condition="not{flagactive} ++ {current} ++ not{flagactive}" y="{areaheight}*0.56 - 0.5" align="right" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="{tr(inactive)}" />
+                <drawtext condition="not{flagactive} ++ not{current} ++ not{flagactive}" y="{areaheight}*0.56 - 0.5" align="right" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{label2}" text="{tr(inactive)}" />
+                <drawtext condition="{flagactive} ++ {flagactive} ++ {flagvps} ++ not{flagrecording}" y="{areaheight}*0.56 - 0.5" align="right" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="VPS" />
+                <drawtext condition="not{flagactive} ++ {current} ++ {flagactive} ++ {flagvps} ++ not{flagrecording}" y="{areaheight}*0.56 - 0.5" align="right" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{ontile}" text="VPS" />
+                <drawtext condition="not{flagactive} ++ not{current} ++ {flagactive} ++ {flagvps} ++ not{flagrecording}" y="{areaheight}*0.56 - 0.5" align="right" font="{regular}" fontsize="{areaheight}*0.22 - 0.5" color="{label2}" text="VPS" />
+            </area>
+            <area condition="{flagrecording}" x="{areawidth}*0.9089 - 0.5" y="{areaheight}*0.49 - 0.5" width="{areawidth}*0.036 - 0.5" height="{areaheight}*0.26 - 0.5" layer="7">
+                <fill color="{white}" />
+                <drawtext align="center" valign="center" font="{semibold}" fontsize="74%" color="{red}" text="REC" />
             </area>
         </listelement>
         <currentelement delay="100">
-            <area x="65%" y="0" width="{areawidth}*0.305 - 0.5" height="100%" layer="2">
-                <drawrectangle condition="{channellogoexists}" x="0" y="0" width="{areaheight}*0.3 - 0.5" height="{areaheight}*0.17 - 0.5" color="{logotile}" />
+            <area condition="isset{dayname}" x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="{areaheight}*0.97943 - 0.5" layer="2">
+                <fill color="{accent}" />
             </area>
-            <area x="65%" y="0" width="{areawidth}*0.305 - 0.5" height="100%" layer="6">
-                <drawimage condition="{channellogoexists}" imagetype="channellogo" path="{channelid}" x="0 + {areaheight}*0.3*0.1 - 0.5" y="0 + {areaheight}*0.17*0.1 - 0.5" width="{areaheight}*0.3*0.8 - 0.5" height="{areaheight}*0.17*0.8 - 0.5" />
-                <drawtext condition="{channellogoexists}" x="{areaheight}*0.33 - 0.5" y="{areaheight}*0.065 - 0.5" width="{areawidth} - {areaheight}*0.33 - 0.5" font="{semibold}" fontsize="{areaheight}*0.04 - 0.5" color="{label2}" text="{channelname}" />
-                <drawtext condition="not{channellogoexists}" x="0" y="{areaheight}*0.065 - 0.5" width="{areawidth} - 0.5" font="{semibold}" fontsize="{areaheight}*0.04 - 0.5" color="{label2}" text="{channelname}" />
-                <drawtextbox x="0" y="{areaheight}*0.21 - 0.5" width="{areawidth} - 0.5" maxlines="1" font="{light}" fontsize="{areaheight}*0.066 - 0.5" color="{label}" text="{title}" />
-                <drawtext x="0" y="{areaheight}*0.37 - 0.5" width="{areawidth} - 0.5" font="{regular}" fontsize="{areaheight}*0.038 - 0.5" color="{accenttext}" text="{dayname} {day}. {monthname} {year}  ·  {timerstart} – {timerstop}" />
-                <drawtext condition="{flagrecording}" x="0" y="{areaheight}*0.33 - 0.5" font="{semibold}" fontsize="{areaheight}*0.03 - 0.5" color="{red}" text="{tr(recordingnow)}" />
-                <drawtext x="0" y="{areaheight}*0.45 - 0.5" width="{areawidth} - 0.5" font="{semibold}" fontsize="{areaheight}*0.04 - 0.5" color="{label}" text="{eventshorttext}" />
-                <drawtextbox x="0" y="{areaheight}*0.52 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.48 - 0.5" font="{regular}" fontsize="{areaheight}*0.04 - 0.5" color="{label2}" text="{eventdescription}" />
+            <area condition="isset{dayname}" x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="{areaheight}*0.97943 - 0.5" layer="6">
+                <drawimage condition="{channellogoexists}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.025 - 0.5" width="{areaheight}*0.2133 - 0.5" height="{areaheight}*0.16 - 0.5" />
+                <drawtext condition="not{channellogoexists}" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areawidth}*0.88 - 0.5" font="{light}" fontsize="{areaheight}*0.06 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtextbox x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.2 - 0.5" width="{areawidth}*0.88 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.075 - 0.5" color="{ontile}" text="{title}" />
+                <drawtext name="zt" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.385 - 0.5" font="{semibold}" fontsize="{areaheight}*0.042 - 0.5" color="{ontile}" text="{timerstart} – {timerstop}" />
+                <drawtext x="0 + {areawidth}*0.06 + {width(zt)} + {areaheight}*0.03" y="{areaheight}*0.385 - 0.5" font="{regular}" fontsize="{areaheight}*0.042 - 0.5" color="{ontile2}" text="{dayname} {day}. {monthname} {year}" />
+                <drawtext x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.485 - 0.5" width="{areawidth}*0.88 - 0.5" font="{semibold}" fontsize="{areaheight}*0.04 - 0.5" color="{ontile}" text="{eventshorttext}" />
+                <drawtextbox x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.55 - 0.5" width="{areawidth}*0.88 - 0.5" height="{areaheight}*0.42 - 0.5" font="{regular}" fontsize="{areaheight}*0.04 - 0.5" color="{ontile2}" text="{eventdescription}" />
+            </area>
+            <area condition="empty{dayname}" x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="{areaheight}*0.97943 - 0.5" layer="2">
+                <fill color="{accent}" />
+            </area>
+            <area condition="empty{dayname}" x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="{areaheight}*0.97943 - 0.5" layer="6">
+                <drawimage condition="{channellogoexists}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.025 - 0.5" width="{areaheight}*0.2133 - 0.5" height="{areaheight}*0.16 - 0.5" />
+                <drawtext condition="not{channellogoexists}" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areawidth}*0.88 - 0.5" font="{light}" fontsize="{areaheight}*0.06 - 0.5" color="{ontile}" text="{channelname}" />
+                <drawtextbox x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.2 - 0.5" width="{areawidth}*0.88 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.075 - 0.5" color="{ontile}" text="{title}" />
+                <drawtext name="zt" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.385 - 0.5" font="{semibold}" fontsize="{areaheight}*0.042 - 0.5" color="{ontile}" text="{timerstart} – {timerstop}" />
+                <drawtext x="0 + {areawidth}*0.06 + {width(zt)} + {areaheight}*0.03" y="{areaheight}*0.385 - 0.5" font="{regular}" fontsize="{areaheight}*0.042 - 0.5" color="{ontile2}" text="{day}" />
+                <drawtext x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.485 - 0.5" width="{areawidth}*0.88 - 0.5" font="{semibold}" fontsize="{areaheight}*0.04 - 0.5" color="{ontile}" text="{eventshorttext}" />
+                <drawtextbox x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.55 - 0.5" width="{areawidth}*0.88 - 0.5" height="{areaheight}*0.42 - 0.5" font="{regular}" fontsize="{areaheight}*0.04 - 0.5" color="{ontile2}" text="{eventdescription}" />
+            </area>
+            <area condition="{flagrecording}" x="{areawidth}*0.311 - 0.5" y="{areaheight}*0.06 - 0.5" width="{areawidth}*0.036 - 0.5" height="{areaheight}*0.045 - 0.5" layer="7">
+                <fill color="{white}" />
+                <drawtext align="center" valign="center" font="{semibold}" fontsize="74%" color="{red}" text="REC" />
             </area>
         </currentelement>
     </menuitems>
     <scrollbar>
-        <area condition="lt({height},1000)" x="{areawidth}*0.624 - 0.5" y="17%" width="{areawidth}*0.0025 - 0.5" height="71%" layer="6">
+        <area condition="lt({height},1000)" x="{areawidth}*0.959 - 0.5" y="17%" width="{areawidth}*0.0025 - 0.5" height="70%" layer="6">
             <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{track}" />
             <drawrectangle x="0" y="{offset}*0.001*{areaheight}" width="{areawidth} - 0.5" height="{height}*0.001*{areaheight}" color="{label2}" />
         </area>
