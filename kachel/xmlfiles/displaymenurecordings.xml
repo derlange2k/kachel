@@ -6,323 +6,48 @@
             <drawtext x="0 + {width(pv)} + {areaheight}*0.45" y="24%" width="0 + {areawidth} - {width(pv)} - {areaheight}*0.45" font="{light}" fontsize="64%" color="{label3}" text="{tr(p_schedules)}   {tr(p_channels)}   {tr(p_timers)}" />
         </area>
     </header>
-    <menuitems x="0" y="17%" orientation="vertical" width="100%" height="70%" align="top" numlistelements="12">
+    <menuitems x="0" y="17%" orientation="vertical" width="100%" height="{areaheight}*0.71112 - 0.5" align="top" numlistelements="8">
         <listelement>
-            <area condition="eq({nummenuitem},0)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*0.00317 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
-                <drawrectangle condition="not{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
+            <area x="{areawidth}*0.375 - 0.5" y="0" width="{areawidth}*0.5799 - 0.5" height="{areaheight}*0.87708 - 0.5" layer="2">
                 <drawrectangle condition="{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{percentseen}*0.01*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
-            </area>
-            <area condition="eq({nummenuitem},0) ++ {current}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*0.00317 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
-                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-            </area>
-            <area condition="eq({nummenuitem},0)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*0.00317 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawimage condition="{folder}" imagetype="icon" path="ico_folder_tile" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.27 - 0.5" height="{areaheight}*0.27 - 0.5" />
-                <drawimage condition="not{folder} ++ isset{recchannelid} ++ {showlistlogos}" imagetype="channellogo" path="{recchannelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.315 - 0.5" />
-                <drawtextbox x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{name}" />
-                <drawtext condition="{folder} ++ eq({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}" />
-                <drawtext condition="{folder} ++ gt({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}  ·  {newrecordingsfolder} {tr(new)}" />
-                <drawtext condition="not{folder} ++ not{new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}" />
-                <drawtext condition="not{folder} ++ {new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}  ·  {tr(new)}" />
-                <drawimage condition="not{folder} ++ {cutted}" imagetype="icon" path="ico_cut_tile" x="{areawidth}*0.95 - {areaheight}*0.14 - 0.5" y="{areaheight}*0.785 - 0.5" width="{areaheight}*0.14 - 0.5" height="{areaheight}*0.14 - 0.5" />
-            </area>
-            <area condition="eq({nummenuitem},0) ++ not{folder}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*0.00317 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{date}" />
-            </area>
-            <area condition="eq({nummenuitem},1)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*2.06667 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
                 <drawrectangle condition="not{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
-                <drawrectangle condition="{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{percentseen}*0.01*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
+                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.9 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.1 - 0.5" color="{tiletrack}" />
+                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.9 - 0.5" width="{percentseen}*0.01*{areawidth}" height="{areaheight}*0.1 - 0.5" color="{ontile}" />
             </area>
-            <area condition="eq({nummenuitem},1) ++ {current}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*2.06667 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
-                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
+            <area condition="{current}" x="{areawidth}*0.375 - 0.5" y="0" width="{areawidth}*0.5799 - 0.5" height="{areaheight}*0.87708 - 0.5" layer="3">
+                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="4" color="{focus}" />
+                <drawrectangle x="0" y="0 + {areaheight} - 4 - 0.5" width="{areawidth} - 0.5" height="4" color="{focus}" />
+                <drawrectangle x="0" y="0" width="4" height="{areaheight} - 0.5" color="{focus}" />
+                <drawrectangle x="0 + {areawidth} - 4 - 0.5" y="0" width="4" height="{areaheight} - 0.5" color="{focus}" />
             </area>
-            <area condition="eq({nummenuitem},1)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*2.06667 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawimage condition="{folder}" imagetype="icon" path="ico_folder_tile" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.27 - 0.5" height="{areaheight}*0.27 - 0.5" />
-                <drawimage condition="not{folder} ++ isset{recchannelid} ++ {showlistlogos}" imagetype="channellogo" path="{recchannelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.315 - 0.5" />
-                <drawtextbox x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{name}" />
-                <drawtext condition="{folder} ++ eq({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}" />
-                <drawtext condition="{folder} ++ gt({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}  ·  {newrecordingsfolder} {tr(new)}" />
-                <drawtext condition="not{folder} ++ not{new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}" />
-                <drawtext condition="not{folder} ++ {new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}  ·  {tr(new)}" />
-                <drawimage condition="not{folder} ++ {cutted}" imagetype="icon" path="ico_cut_tile" x="{areawidth}*0.95 - {areaheight}*0.14 - 0.5" y="{areaheight}*0.785 - 0.5" width="{areaheight}*0.14 - 0.5" height="{areaheight}*0.14 - 0.5" />
+            <area x="{areawidth}*0.375 - 0.5" y="0" width="{areawidth}*0.5799 - 0.5" height="{areaheight}*0.87708 - 0.5" layer="6">
+                <drawimage condition="{folder}" imagetype="icon" path="ico_folder_tile" x="{areaheight}*0.4 - 0.5" y="{areaheight}*0.22 - 0.5" width="{areaheight}*0.56 - 0.5" height="{areaheight}*0.56 - 0.5" />
+                <drawimage condition="not{folder} ++ isset{recchannelid} ++ {showlistlogos}" imagetype="channellogo" path="{recchannelid}" x="{areaheight}*0.2 - 0.5" y="{areaheight}*0.14 - 0.5" width="{areaheight}*0.96 - 0.5" height="{areaheight}*0.72 - 0.5" />
+                <drawtext x="{areaheight}*1.35 - 0.5" y="{areaheight}*0.12 - 0.5" width="{areawidth} - {areaheight}*4.4 - 0.5" font="{regular}" fontsize="{areaheight}*0.37 - 0.5" color="{ontile}" text="{name}" />
+                <drawtext condition="{folder} ++ eq({newrecordingsfolder},0)" x="{areaheight}*1.35 - 0.5" y="{areaheight}*0.55 - 0.5" width="{areawidth} - {areaheight}*4.4 - 0.5" font="{regular}" fontsize="{areaheight}*0.26 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}" />
+                <drawtext condition="{folder} ++ gt({newrecordingsfolder},0)" x="{areaheight}*1.35 - 0.5" y="{areaheight}*0.55 - 0.5" width="{areawidth} - {areaheight}*4.4 - 0.5" font="{regular}" fontsize="{areaheight}*0.26 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}  ·  {newrecordingsfolder} {tr(new)}" />
+                <drawtext condition="not{folder} ++ not{new}" x="{areaheight}*1.35 - 0.5" y="{areaheight}*0.55 - 0.5" width="{areawidth} - {areaheight}*4.4 - 0.5" font="{regular}" fontsize="{areaheight}*0.26 - 0.5" color="{ontile2}" text="{duration} {tr(min)}" />
+                <drawtext condition="not{folder} ++ {new}" x="{areaheight}*1.35 - 0.5" y="{areaheight}*0.55 - 0.5" width="{areawidth} - {areaheight}*4.4 - 0.5" font="{regular}" fontsize="{areaheight}*0.26 - 0.5" color="{ontile2}" text="{duration} {tr(min)}  ·  {tr(new)}" />
             </area>
-            <area condition="eq({nummenuitem},1) ++ not{folder}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*2.06667 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{date}" />
-            </area>
-            <area condition="eq({nummenuitem},2)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*4.13016 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
-                <drawrectangle condition="not{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
-                <drawrectangle condition="{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{percentseen}*0.01*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
-            </area>
-            <area condition="eq({nummenuitem},2) ++ {current}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*4.13016 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
-                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-            </area>
-            <area condition="eq({nummenuitem},2)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*4.13016 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawimage condition="{folder}" imagetype="icon" path="ico_folder_tile" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.27 - 0.5" height="{areaheight}*0.27 - 0.5" />
-                <drawimage condition="not{folder} ++ isset{recchannelid} ++ {showlistlogos}" imagetype="channellogo" path="{recchannelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.315 - 0.5" />
-                <drawtextbox x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{name}" />
-                <drawtext condition="{folder} ++ eq({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}" />
-                <drawtext condition="{folder} ++ gt({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}  ·  {newrecordingsfolder} {tr(new)}" />
-                <drawtext condition="not{folder} ++ not{new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}" />
-                <drawtext condition="not{folder} ++ {new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}  ·  {tr(new)}" />
-                <drawimage condition="not{folder} ++ {cutted}" imagetype="icon" path="ico_cut_tile" x="{areawidth}*0.95 - {areaheight}*0.14 - 0.5" y="{areaheight}*0.785 - 0.5" width="{areaheight}*0.14 - 0.5" height="{areaheight}*0.14 - 0.5" />
-            </area>
-            <area condition="eq({nummenuitem},2) ++ not{folder}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*4.13016 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{date}" />
-            </area>
-            <area condition="eq({nummenuitem},3)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*6.19365 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
-                <drawrectangle condition="not{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
-                <drawrectangle condition="{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{percentseen}*0.01*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
-            </area>
-            <area condition="eq({nummenuitem},3) ++ {current}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*6.19365 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
-                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-            </area>
-            <area condition="eq({nummenuitem},3)" x="{areawidth}*0.375 - 0.5" y="{areaheight}*6.19365 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawimage condition="{folder}" imagetype="icon" path="ico_folder_tile" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.27 - 0.5" height="{areaheight}*0.27 - 0.5" />
-                <drawimage condition="not{folder} ++ isset{recchannelid} ++ {showlistlogos}" imagetype="channellogo" path="{recchannelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.315 - 0.5" />
-                <drawtextbox x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{name}" />
-                <drawtext condition="{folder} ++ eq({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}" />
-                <drawtext condition="{folder} ++ gt({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}  ·  {newrecordingsfolder} {tr(new)}" />
-                <drawtext condition="not{folder} ++ not{new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}" />
-                <drawtext condition="not{folder} ++ {new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}  ·  {tr(new)}" />
-                <drawimage condition="not{folder} ++ {cutted}" imagetype="icon" path="ico_cut_tile" x="{areawidth}*0.95 - {areaheight}*0.14 - 0.5" y="{areaheight}*0.785 - 0.5" width="{areaheight}*0.14 - 0.5" height="{areaheight}*0.14 - 0.5" />
-            </area>
-            <area condition="eq({nummenuitem},3) ++ not{folder}" x="{areawidth}*0.375 - 0.5" y="{areaheight}*6.19365 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{date}" />
-            </area>
-            <area condition="eq({nummenuitem},4)" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*3.99683 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
-                <drawrectangle condition="not{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
-                <drawrectangle condition="{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{percentseen}*0.01*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
-            </area>
-            <area condition="eq({nummenuitem},4) ++ {current}" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*3.99683 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
-                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-            </area>
-            <area condition="eq({nummenuitem},4)" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*3.99683 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawimage condition="{folder}" imagetype="icon" path="ico_folder_tile" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.27 - 0.5" height="{areaheight}*0.27 - 0.5" />
-                <drawimage condition="not{folder} ++ isset{recchannelid} ++ {showlistlogos}" imagetype="channellogo" path="{recchannelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.315 - 0.5" />
-                <drawtextbox x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{name}" />
-                <drawtext condition="{folder} ++ eq({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}" />
-                <drawtext condition="{folder} ++ gt({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}  ·  {newrecordingsfolder} {tr(new)}" />
-                <drawtext condition="not{folder} ++ not{new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}" />
-                <drawtext condition="not{folder} ++ {new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}  ·  {tr(new)}" />
-                <drawimage condition="not{folder} ++ {cutted}" imagetype="icon" path="ico_cut_tile" x="{areawidth}*0.95 - {areaheight}*0.14 - 0.5" y="{areaheight}*0.785 - 0.5" width="{areaheight}*0.14 - 0.5" height="{areaheight}*0.14 - 0.5" />
-            </area>
-            <area condition="eq({nummenuitem},4) ++ not{folder}" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*3.99683 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{date}" />
-            </area>
-            <area condition="eq({nummenuitem},5)" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*1.93333 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
-                <drawrectangle condition="not{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
-                <drawrectangle condition="{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{percentseen}*0.01*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
-            </area>
-            <area condition="eq({nummenuitem},5) ++ {current}" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*1.93333 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
-                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-            </area>
-            <area condition="eq({nummenuitem},5)" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*1.93333 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawimage condition="{folder}" imagetype="icon" path="ico_folder_tile" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.27 - 0.5" height="{areaheight}*0.27 - 0.5" />
-                <drawimage condition="not{folder} ++ isset{recchannelid} ++ {showlistlogos}" imagetype="channellogo" path="{recchannelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.315 - 0.5" />
-                <drawtextbox x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{name}" />
-                <drawtext condition="{folder} ++ eq({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}" />
-                <drawtext condition="{folder} ++ gt({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}  ·  {newrecordingsfolder} {tr(new)}" />
-                <drawtext condition="not{folder} ++ not{new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}" />
-                <drawtext condition="not{folder} ++ {new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}  ·  {tr(new)}" />
-                <drawimage condition="not{folder} ++ {cutted}" imagetype="icon" path="ico_cut_tile" x="{areawidth}*0.95 - {areaheight}*0.14 - 0.5" y="{areaheight}*0.785 - 0.5" width="{areaheight}*0.14 - 0.5" height="{areaheight}*0.14 - 0.5" />
-            </area>
-            <area condition="eq({nummenuitem},5) ++ not{folder}" x="{areawidth}*0.5713 - 0.5" y="0 - {areaheight}*1.93333 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{date}" />
-            </area>
-            <area condition="eq({nummenuitem},6)" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*0.13016 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
-                <drawrectangle condition="not{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
-                <drawrectangle condition="{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{percentseen}*0.01*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
-            </area>
-            <area condition="eq({nummenuitem},6) ++ {current}" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*0.13016 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
-                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-            </area>
-            <area condition="eq({nummenuitem},6)" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*0.13016 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawimage condition="{folder}" imagetype="icon" path="ico_folder_tile" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.27 - 0.5" height="{areaheight}*0.27 - 0.5" />
-                <drawimage condition="not{folder} ++ isset{recchannelid} ++ {showlistlogos}" imagetype="channellogo" path="{recchannelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.315 - 0.5" />
-                <drawtextbox x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{name}" />
-                <drawtext condition="{folder} ++ eq({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}" />
-                <drawtext condition="{folder} ++ gt({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}  ·  {newrecordingsfolder} {tr(new)}" />
-                <drawtext condition="not{folder} ++ not{new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}" />
-                <drawtext condition="not{folder} ++ {new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}  ·  {tr(new)}" />
-                <drawimage condition="not{folder} ++ {cutted}" imagetype="icon" path="ico_cut_tile" x="{areawidth}*0.95 - {areaheight}*0.14 - 0.5" y="{areaheight}*0.785 - 0.5" width="{areaheight}*0.14 - 0.5" height="{areaheight}*0.14 - 0.5" />
-            </area>
-            <area condition="eq({nummenuitem},6) ++ not{folder}" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*0.13016 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{date}" />
-            </area>
-            <area condition="eq({nummenuitem},7)" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*2.19365 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
-                <drawrectangle condition="not{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
-                <drawrectangle condition="{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{percentseen}*0.01*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
-            </area>
-            <area condition="eq({nummenuitem},7) ++ {current}" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*2.19365 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
-                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-            </area>
-            <area condition="eq({nummenuitem},7)" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*2.19365 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawimage condition="{folder}" imagetype="icon" path="ico_folder_tile" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.27 - 0.5" height="{areaheight}*0.27 - 0.5" />
-                <drawimage condition="not{folder} ++ isset{recchannelid} ++ {showlistlogos}" imagetype="channellogo" path="{recchannelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.315 - 0.5" />
-                <drawtextbox x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{name}" />
-                <drawtext condition="{folder} ++ eq({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}" />
-                <drawtext condition="{folder} ++ gt({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}  ·  {newrecordingsfolder} {tr(new)}" />
-                <drawtext condition="not{folder} ++ not{new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}" />
-                <drawtext condition="not{folder} ++ {new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}  ·  {tr(new)}" />
-                <drawimage condition="not{folder} ++ {cutted}" imagetype="icon" path="ico_cut_tile" x="{areawidth}*0.95 - {areaheight}*0.14 - 0.5" y="{areaheight}*0.785 - 0.5" width="{areaheight}*0.14 - 0.5" height="{areaheight}*0.14 - 0.5" />
-            </area>
-            <area condition="eq({nummenuitem},7) ++ not{folder}" x="{areawidth}*0.5713 - 0.5" y="{areaheight}*2.19365 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{date}" />
-            </area>
-            <area condition="eq({nummenuitem},8)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*7.99683 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
-                <drawrectangle condition="not{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
-                <drawrectangle condition="{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{percentseen}*0.01*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
-            </area>
-            <area condition="eq({nummenuitem},8) ++ {current}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*7.99683 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
-                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-            </area>
-            <area condition="eq({nummenuitem},8)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*7.99683 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawimage condition="{folder}" imagetype="icon" path="ico_folder_tile" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.27 - 0.5" height="{areaheight}*0.27 - 0.5" />
-                <drawimage condition="not{folder} ++ isset{recchannelid} ++ {showlistlogos}" imagetype="channellogo" path="{recchannelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.315 - 0.5" />
-                <drawtextbox x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{name}" />
-                <drawtext condition="{folder} ++ eq({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}" />
-                <drawtext condition="{folder} ++ gt({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}  ·  {newrecordingsfolder} {tr(new)}" />
-                <drawtext condition="not{folder} ++ not{new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}" />
-                <drawtext condition="not{folder} ++ {new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}  ·  {tr(new)}" />
-                <drawimage condition="not{folder} ++ {cutted}" imagetype="icon" path="ico_cut_tile" x="{areawidth}*0.95 - {areaheight}*0.14 - 0.5" y="{areaheight}*0.785 - 0.5" width="{areaheight}*0.14 - 0.5" height="{areaheight}*0.14 - 0.5" />
-            </area>
-            <area condition="eq({nummenuitem},8) ++ not{folder}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*7.99683 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{date}" />
-            </area>
-            <area condition="eq({nummenuitem},9)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*5.93333 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
-                <drawrectangle condition="not{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
-                <drawrectangle condition="{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{percentseen}*0.01*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
-            </area>
-            <area condition="eq({nummenuitem},9) ++ {current}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*5.93333 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
-                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-            </area>
-            <area condition="eq({nummenuitem},9)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*5.93333 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawimage condition="{folder}" imagetype="icon" path="ico_folder_tile" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.27 - 0.5" height="{areaheight}*0.27 - 0.5" />
-                <drawimage condition="not{folder} ++ isset{recchannelid} ++ {showlistlogos}" imagetype="channellogo" path="{recchannelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.315 - 0.5" />
-                <drawtextbox x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{name}" />
-                <drawtext condition="{folder} ++ eq({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}" />
-                <drawtext condition="{folder} ++ gt({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}  ·  {newrecordingsfolder} {tr(new)}" />
-                <drawtext condition="not{folder} ++ not{new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}" />
-                <drawtext condition="not{folder} ++ {new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}  ·  {tr(new)}" />
-                <drawimage condition="not{folder} ++ {cutted}" imagetype="icon" path="ico_cut_tile" x="{areawidth}*0.95 - {areaheight}*0.14 - 0.5" y="{areaheight}*0.785 - 0.5" width="{areaheight}*0.14 - 0.5" height="{areaheight}*0.14 - 0.5" />
-            </area>
-            <area condition="eq({nummenuitem},9) ++ not{folder}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*5.93333 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{date}" />
-            </area>
-            <area condition="eq({nummenuitem},10)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*3.86984 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
-                <drawrectangle condition="not{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
-                <drawrectangle condition="{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{percentseen}*0.01*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
-            </area>
-            <area condition="eq({nummenuitem},10) ++ {current}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*3.86984 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
-                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-            </area>
-            <area condition="eq({nummenuitem},10)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*3.86984 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawimage condition="{folder}" imagetype="icon" path="ico_folder_tile" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.27 - 0.5" height="{areaheight}*0.27 - 0.5" />
-                <drawimage condition="not{folder} ++ isset{recchannelid} ++ {showlistlogos}" imagetype="channellogo" path="{recchannelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.315 - 0.5" />
-                <drawtextbox x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{name}" />
-                <drawtext condition="{folder} ++ eq({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}" />
-                <drawtext condition="{folder} ++ gt({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}  ·  {newrecordingsfolder} {tr(new)}" />
-                <drawtext condition="not{folder} ++ not{new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}" />
-                <drawtext condition="not{folder} ++ {new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}  ·  {tr(new)}" />
-                <drawimage condition="not{folder} ++ {cutted}" imagetype="icon" path="ico_cut_tile" x="{areawidth}*0.95 - {areaheight}*0.14 - 0.5" y="{areaheight}*0.785 - 0.5" width="{areaheight}*0.14 - 0.5" height="{areaheight}*0.14 - 0.5" />
-            </area>
-            <area condition="eq({nummenuitem},10) ++ not{folder}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*3.86984 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{date}" />
-            </area>
-            <area condition="eq({nummenuitem},11)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*1.80635 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="2">
-                <drawrectangle condition="not{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent2}" />
-                <drawrectangle condition="{current}" x="0" y="0" width="{areawidth} - 0.5" height="{areaheight} - 0.5" color="{accent}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{areawidth} - 0.5" height="{areaheight}*0.045 - 0.5" color="{tiletrack}" />
-                <drawrectangle condition="not{folder} ++ gt({percentseen},0) ++ not{watched}" x="0" y="{areaheight}*0.955 - 0.5" width="{percentseen}*0.01*{areawidth}" height="{areaheight}*0.045 - 0.5" color="{ontile}" />
-            </area>
-            <area condition="eq({nummenuitem},11) ++ {current}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*1.80635 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="3">
-                <drawrectangle x="0" y="0" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0 + {areaheight} - 5 - 0.5" width="{areawidth} - 0.5" height="5" color="{focus}" />
-                <drawrectangle x="0" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-                <drawrectangle x="0 + {areawidth} - 5 - 0.5" y="0" width="5" height="{areaheight} - 0.5" color="{focus}" />
-            </area>
-            <area condition="eq({nummenuitem},11)" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*1.80635 - 0.5" width="{areawidth}*0.1873 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawimage condition="{folder}" imagetype="icon" path="ico_folder_tile" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.27 - 0.5" height="{areaheight}*0.27 - 0.5" />
-                <drawimage condition="not{folder} ++ isset{recchannelid} ++ {showlistlogos}" imagetype="channellogo" path="{recchannelid}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areaheight}*0.42 - 0.5" height="{areaheight}*0.315 - 0.5" />
-                <drawtextbox x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.41 - 0.5" width="{areawidth}*0.9 - 0.5" maxlines="2" font="{regular}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{name}" />
-                <drawtext condition="{folder} ++ eq({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}" />
-                <drawtext condition="{folder} ++ gt({newrecordingsfolder},0)" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" width="{areawidth}*0.9 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{numrecordingsfolder} {tr(recordings)}  ·  {newrecordingsfolder} {tr(new)}" />
-                <drawtext condition="not{folder} ++ not{new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}" />
-                <drawtext condition="not{folder} ++ {new}" x="{areawidth}*0.05 - 0.5" y="{areaheight}*0.79 - 0.5" font="{regular}" fontsize="{areaheight}*0.13 - 0.5" color="{ontile2}" text="{duration} {tr(min)}  ·  {tr(new)}" />
-                <drawimage condition="not{folder} ++ {cutted}" imagetype="icon" path="ico_cut_tile" x="{areawidth}*0.95 - {areaheight}*0.14 - 0.5" y="{areaheight}*0.785 - 0.5" width="{areaheight}*0.14 - 0.5" height="{areaheight}*0.14 - 0.5" />
-            </area>
-            <area condition="eq({nummenuitem},11) ++ not{folder}" x="{areawidth}*0.7676 - 0.5" y="0 - {areaheight}*1.80635 - 0.5" width="{areawidth}*0.177935 - 0.5" height="{areaheight}*2.81270 - 0.5" layer="6">
-                <drawtext y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.17 - 0.5" color="{ontile}" text="{date}" />
+            <area x="{areawidth}*0.375 - 0.5" y="0" width="{areawidth}*0.5699 - 0.5" height="{areaheight}*0.87708 - 0.5" layer="6">
+                <drawtext condition="not{folder}" y="{areaheight}*0.12 - 0.5" align="right" font="{light}" fontsize="{areaheight}*0.37 - 0.5" color="{ontile}" text="{date}" />
+                <drawimage condition="not{folder} ++ {cutted}" imagetype="icon" path="ico_cut_tile" x="{areawidth} - {areaheight}*0.28 - 0.5" y="{areaheight}*0.55 - 0.5" width="{areaheight}*0.28 - 0.5" height="{areaheight}*0.28 - 0.5" />
             </area>
         </listelement>
         <currentelement delay="100">
-            <area condition="{folder}" x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="100%" layer="2">
+            <area condition="{folder}" x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="{areaheight}*0.98464 - 0.5" layer="2">
                 <fill color="{accent}" />
             </area>
-            <area condition="{folder}" x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="100%" layer="6">
+            <area condition="{folder}" x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="{areaheight}*0.98464 - 0.5" layer="6">
                 <drawimage imagetype="icon" path="ico_folder_tile" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.03 - 0.5" width="{areaheight}*0.15 - 0.5" height="{areaheight}*0.15 - 0.5" />
                 <drawtextbox x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.2 - 0.5" width="{areawidth}*0.88 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.075 - 0.5" color="{ontile}" text="{name}" />
                 <drawtext name="zt" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.385 - 0.5" font="{semibold}" fontsize="{areaheight}*0.042 - 0.5" color="{ontile}" text="{numrecordingsfolder} {tr(recordings)}" />
                 <drawtext x="0 + {areawidth}*0.06 + {width(zt)} + {areaheight}*0.03" y="{areaheight}*0.385 - 0.5" font="{regular}" fontsize="{areaheight}*0.042 - 0.5" color="{ontile2}" text="{newrecordingsfolder} {tr(new)}" />
             </area>
-            <area condition="not{folder}" x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="100%" layer="2">
+            <area condition="not{folder}" x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="{areaheight}*0.98464 - 0.5" layer="2">
                 <fill color="{accent}" />
             </area>
-            <area condition="not{folder}" x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="100%" layer="6">
+            <area condition="not{folder}" x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="{areaheight}*0.98464 - 0.5" layer="6">
                 <drawimage condition="isset{recchannelid}" imagetype="channellogo" path="{recchannelid}" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.025 - 0.5" width="{areaheight}*0.2133 - 0.5" height="{areaheight}*0.16 - 0.5" />
                 <drawtext condition="empty{recchannelid}" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areawidth}*0.88 - 0.5" font="{light}" fontsize="{areaheight}*0.06 - 0.5" color="{ontile}" text="{recchannelname}" />
                 <drawtextbox x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.2 - 0.5" width="{areawidth}*0.88 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.075 - 0.5" color="{ontile}" text="{epgname}" />

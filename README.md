@@ -3,10 +3,11 @@
 Flache Kacheln in einer Akzentfarbe auf schwarzem Grund, Listen als „Pivot“ mit großer, leichter Überschrift, unten eine App-Leiste mit runden Farbtasten-Knöpfen. Alle Symbole sind selbst gezeichnet, es werden keine Microsoft-Grafiken verwendet.
 
 - **Startseite:** links die Menüpunkte als breite Akzent-Kacheln (Auswahl mit weißem Rahmen), rechts Live-Kacheln für „jetzt läuft“, Uhr, Speicher, Timer, zuletzt aufgenommen und Auslastung.
-- **Programm:** Kachelwand wie auf dem Startbildschirm. Links eine große Live-Kachel mit der gewählten Sendung, rechts 12 Programmkacheln. Hoch/Runter geht spaltenweise durch die Wand, Links/Rechts blättert.
-- **Aufnahmen:** dieselbe Kachelwand für Ordner und Aufnahmen, mit Senderlogo, Datum, Länge, „neu“ und Balken für den gesehenen Teil.
-- **Timer:** große Kachel links, rechts breite Kacheln untereinander (skindesigner erlaubt hier keine Spalten). Laufende Aufnahmen tragen das Kennzeichen REC, inaktive Timer sind grau.
-- **Kanäle:** Liste links mit Akzentstreifen an der Auswahl, rechts die Details mit dem Senderlogo auf einer Akzent-Kachel.
+- **Programm, Kanäle, Timer, Aufnahmen:** links eine große Live-Kachel mit Logo, Titel, Zeit und Beschreibung zur Auswahl, rechts bis zu acht breite Kacheln untereinander. Hoch/Runter geht von Kachel zu Kachel, Links/Rechts blättert seitenweise.
+  - Programm: Fortschrittsbalken, rotes Quadrat für einen Timer, oranges für einen teilweise passenden.
+  - Kanäle: laufende Sendung und Kanalnummer, in der großen Kachel zusätzlich „als nächstes“.
+  - Timer: Kennzeichen REC bei laufender Aufnahme, inaktive Timer sind grau.
+  - Aufnahmen: Ordner mit Anzahl, Aufnahmen mit Datum, Länge, „neu“ und Balken für den gesehenen Teil.
 - **Kanalinfo und Wiedergabe:** flacher Balken unten mit quadratischer Akzent-Kachel (Logo bzw. Wiedergabesymbol), Kennzeichen REC, TXT, Dolby, 16:9, HD und Schloss.
 - **Lautstärke** als Flyout oben links, **Meldungen** als Banner am oberen Rand.
 - **Themen:** Kobalt (Standard), Rot, Grün, Orange und Hell.
