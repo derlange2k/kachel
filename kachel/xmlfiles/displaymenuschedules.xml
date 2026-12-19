@@ -5,6 +5,10 @@
             <drawtext name="pv" x="0" y="24%" font="{light}" fontsize="64%" color="{label}" text="{tr(p_schedules)}" />
             <drawtext x="0 + {width(pv)} + {areaheight}*0.45" y="24%" width="0 + {areawidth} - {width(pv)} - {areaheight}*0.45" font="{light}" fontsize="64%" color="{label3}" text="{tr(p_channels)}   {tr(p_timers)}   {tr(p_recordings)}" />
         </area>
+        <area condition="{whatson}" x="{areawidth}*0.045 - 0.5" y="17%" width="{areawidth}*0.321 - 0.5" height="14%" layer="5">
+            <drawimage condition="{channellogoexists} ++ {whatson}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.15 - 0.5" width="{areaheight}*1.7 - 0.5" height="{areaheight}*0.7 - 0.5" />
+            <drawtext condition="not{channellogoexists} ++ {whatson}" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.35 - 0.5" width="{areawidth}*0.88 - 0.5" font="{light}" fontsize="{areaheight}*0.3 - 0.5" color="{ontile}" text="{channelname}" />
+        </area>
     </header>
     <menuitems x="0" y="17%" orientation="vertical" width="100%" height="70%" align="top" numlistelements="12">
         <listelement>
@@ -340,8 +344,7 @@
                 <drawrectangle condition="{running} ++ gt({duration},0)" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.45 - 0.5" width="{elapsed}/{duration}*{areawidth}*0.88" height="{areaheight}*0.008 - 0.5" color="{ontile}" />
             </area>
             <area x="{areawidth}*0.045 - 0.5" y="0" width="{areawidth}*0.321 - 0.5" height="100%" layer="6">
-                <drawimage condition="{channellogoexists}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.045 - 0.5" width="{areaheight}*0.22 - 0.5" height="{areaheight}*0.12 - 0.5" />
-                <drawtext condition="{channellogoexists}" x="{areawidth}*0.06 + {areaheight}*0.25 - 0.5" y="{areaheight}*0.085 - 0.5" width="{areawidth}*0.88 - {areaheight}*0.25 - 0.5" font="{regular}" fontsize="{areaheight}*0.04 - 0.5" color="{ontile2}" text="{channelname}" />
+                <drawimage condition="{channellogoexists}" imagetype="channellogo" path="{channelid}" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.03 - 0.5" width="{areaheight}*0.34 - 0.5" height="{areaheight}*0.14 - 0.5" />
                 <drawtext condition="not{channellogoexists}" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.07 - 0.5" width="{areawidth}*0.88 - 0.5" font="{light}" fontsize="{areaheight}*0.06 - 0.5" color="{ontile}" text="{channelname}" />
                 <drawtextbox x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.2 - 0.5" width="{areawidth}*0.88 - 0.5" maxlines="2" font="{light}" fontsize="{areaheight}*0.075 - 0.5" color="{ontile}" text="{title}" />
                 <drawtext name="zt" x="{areawidth}*0.06 - 0.5" y="{areaheight}*0.385 - 0.5" font="{semibold}" fontsize="{areaheight}*0.042 - 0.5" color="{ontile}" text="{start} – {stop}" />
